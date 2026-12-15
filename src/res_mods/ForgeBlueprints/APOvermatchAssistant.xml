@@ -1,4 +1,4 @@
-<mod name="APOvermatchAssistant" version="0.5.1" priority="0">
+<mod name="APOvermatchAssistant" version="0.6.0" priority="0">
   <requires installer="&gt;=1.0.0"/>
 
   <!-- rootElementId must match the (def element ...) name inside

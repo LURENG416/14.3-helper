@@ -118,8 +118,8 @@ function Test-ProjectInvariants {
     $constantVersion = $constantMatches[1]
     $targetGameVersionMatches = Assert-TextMatches -Path $constantsPath -Pattern "TARGET_GAME_VERSION\s*=\s*'([^']+)'" -Description "TARGET_GAME_VERSION"
     $targetGameVersion = $targetGameVersionMatches[1]
-    if ($constantVersion -ne "0.5.1") {
-        throw "MOD_VERSION must be 0.5.1 for the UI display-risk repair release, actual=$constantVersion."
+    if ($constantVersion -ne "0.6.0") {
+        throw "MOD_VERSION must be 0.6.0 for the 15.11 CN release, actual=$constantVersion."
     }
     if ($targetGameVersion -ne "15.11") {
         throw "TARGET_GAME_VERSION must remain 15.11, actual=$targetGameVersion."

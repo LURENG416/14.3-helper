@@ -1,0 +1,295 @@
+# 14.3-helper 开发技术报告
+
+**主题**：从 15.8 适配到国服 15.11，以及一次持续数小时的面板不显示故障排查
+**版本**：0.5.1 → 0.6.0
+**日期**：2026-12-15
+**基线**：上游 [machinemadefibre-bot/14.3-helper](https://github.com/machinemadefibre-bot/14.3-helper)（作者 Fibre），HEAD `96d9690`
+
+---
+
+## 0. 摘要
+
+本次开发包含三条主线：
+
+1. **数据适配**：把装甲库从 15.8 重建为 15.11 国服数据，舰船 1220 → 1257。
+2. **架构迁移**：挂载方式从 ModsInstaller 改为 ModForge blueprint，解决面板消失问题。
+3. **交互修复**：修复 unbound2 侧的启动崩溃、设置面板空白、拖动与点击失效、文案中文化。
+
+其中第 2、3 条暴露出 5 个此前未知的 unbound2 行为约束，均已固化为工程规则（见 §5）。
+
+---
+
+## 1. 数据适配
+
+### 1.1 工具链
+
+`wowsunpack 0.47.1`（cargo 从 crates.io 安装，git 源在当前网络不可达）：
+
+```powershell
+cargo install wowsunpack --version 0.47.1 --locked --root tools/wowsunpack-git
+```
+
+### 1.2 必须走完整三步，不能只跑生成器
+
+这是本次第一个教训。只跑 `generate-armor-db-fast.mjs` 会导致 **79 艘船丢失侧板**、全部 1257 艘的主装倾角退化为 `{min:0, max:0, estimated:true}` —— 数字还在，但全错且不报错。
+
+正确顺序：
+
+| 步骤 | 脚本 | 作用 |
+| --- | --- | --- |
+| 1 | `generate-armor-db-fast.mjs` | GameParams → 装甲/主炮 |
+| 2 | `normalize-deck-values.mjs` | 归一化甲板/侧板代表值 |
+| 3 | `refine-side-from-geometry.mjs` | **从 `.geometry` 模型重算**侧板、主装倾角、艏艉、甲板、延伸带 |
+
+精修效果的关键指标：`mainBelt.inclinationDeg.estimated == false` 的船数。精修后 1139/1257，不精修则 0/1257。
+
+### 1.3 几何文件的解包陷阱
+
+```powershell
+wowsunpack --game-dir <GAME> extract --flatten --strip-prefix `
+  -o build/scratch/ship_geometry_flat "/content/gameplay/*/ship/**/*.geometry"
+```
+
+**glob 必须带前导斜杠**。包内路径形如 `/content/...`，省略斜杠会静默写出 0 个文件且退出码为 0。实测解出 7590 个文件、耗时约 108 秒。
+
+### 1.4 realm 静默回落
+
+360 国服没有 `currentrealm.txt`，`getRealm()` 回落 `ASIA`。若用 `--id CN` 抽 GameParams 却忘记传 `--realm CN`，数据正确但元数据写成 ASIA。
+
+`wowsunpack game-params --print-ids` 可列出该客户端支持的顶级 id：
+`ASIA CLANST CN EU LOC NA PS PT RU ST TST XBOX`
+
+### 1.5 三副本同步
+
+| 文件 | 角色 |
+| --- | --- |
+| `data/armor_overmatch.json` | 源 |
+| `data/armor_overmatch.py` | 游戏内加载（ModsAPI 屏蔽 `json` 模块） |
+| `APOvermatchAssistant.unbound` | 内联 `OA_ARMOR_DB` |
+
+**陷阱**：几何精修是**原地改 JSON**，不会重派 `.py`。`tools/test.ps1` 只校验 JSON 与 unbound 的 build 号一致性，**拦不住 `.py` 陈旧**。为此新增 `tools/emit-python-armor-db.mjs` 补上该缺口。
+
+### 1.6 结果
+
+| 指标 | 15.8 | 15.11 |
+| --- | --- | --- |
+| 舰船数 | 1220 | 1257（+37） |
+| 有侧板 | 1187 | 1223 |
+| 有口径 | 1070 | 1103 |
+| 有 AP 表 | 968 | 996 |
+| AP 覆盖率 | 90.5% | 90.3%（闸门 40%） |
+| 主装实测倾角 | — | 1139 |
+
+新增 37 艘，含 `PZSC919_Chao_Heng`、`PASC738_Houston`、`PZSB710_Jiuhua` 等。移除 1 艘：`PASX004_Liberty_modern` → 改名 `PXSX004_Liberty_modern`。
+
+新增工具 `tools/compare-armor-db.mjs` 用于升级审计：输出覆盖率变化、新增/移除舰船、装甲与主炮变更清单；覆盖率跌破 40% 或有船被移除时以非零码退出。
+
+---
+
+## 2. 架构迁移：为什么改用 ModForge
+
+### 2.1 现象
+
+面板在港口和战斗中都不显示，但 mod 安装日志显示成功（`successfully installed`），Python 侧零异常。
+
+### 2.2 根因
+
+用户机器上存在**两套 mod 管理器**：
+
+| | mod 清单目录 | 输出文件 |
+| --- | --- | --- |
+| ModForge v1.2.0 | `gui/unbound/mods/`（180 个 xml）+ `ForgeBlueprints/` | `gui/battle_elements.xml`、`gui/uss_settings.xml` |
+| ModsInstaller v4.3.1 | `PnFMods/ModsInstaller_4_3_1/mods/` | 同上 |
+
+关键事实：**ModForge 是 Aslain 管理器隐式预装的**（`aslain_installed.xml` 中 `_implicit` 包的 `Implicit_modforge_*.zip`，38 个文件），不是用户主动安装。
+
+`ModForge/Manifest.py:12` 定义 `BATTLE_ELEMENTS = 'gui/battle_elements.xml'`，`:503` 将其设为 BuildSpec 输出。每次启动从 pristine（24 元素）重建，只写入自己 manifest 声明的元素。
+
+于是形成死锁：
+
+1. ModsInstaller 把 `OA_APOvermatchAssistant` 插入 `battle_elements.xml`
+2. 下次启动 ModForge 重建该文件，插入被抹掉
+3. `installed_mods.xml` 里已有记录 → ModsInstaller 判定「已安装」，不再补插
+4. 面板永不出现
+
+### 2.3 决定性实验
+
+| 实验 | 结果 |
+| --- | --- |
+| 装我们的 mod | 崩溃 / 面板不显示 |
+| 移除我们的 mod，纯 ModForge 环境 | **正常进港口** |
+
+由此确认责任在本包的挂载方式，而非环境或版本。
+
+### 2.4 迁移做法
+
+新增 `src/res_mods/ForgeBlueprints/APOvermatchAssistant.xml`：
+
+```xml
+<mod name="APOvermatchAssistant" version="0.6.0" priority="0">
+  <requires installer="&gt;=1.0.0"/>
+  <ubMountInBattle unbound="2"
+                   rootElementId="OA_APOvermatchAssistant"
+                   name="unbound2APOvermatchAssistant"
+                   hitTest="true"
+                   after="MainHud"/>
+</mod>
+```
+
+**关键约束**：`rootElementId` 必须与 `.unbound` 中 `(def element ...)` 的名字**完全一致**。写成 `APOvermatchAssistant` 时 ModForge 报错并**静默跳过挂载**：
+
+```
+element 'unbound2APOvermatchAssistant' elementName='APOvermatchAssistant'
+matches no (def element ...) under gui/unbound2/
+```
+
+同时删除 `PnFMods/ModsInstaller_4_3_1/mods/APOvermatchAssistant.xml`，避免两套都插同一元素。
+
+`.unbound` 文件置于 `gui/unbound2/PnFMods/` 即被自动发现，无需声明。
+
+---
+
+## 3. unbound2 的 hitTest 语义
+
+本次最耗时的坑，值得单独成节。
+
+**结论：父元素 `hitTest = false` 会让整棵子树失去鼠标输入。**
+
+| 尝试 | 结果 |
+| --- | --- |
+| blueprint `hitTest="false"` | 不挡画面，但拖动与 CFG 按钮全失效 |
+| 根元素 `(bind hitTest "!isPositionLocked")` | 一开锁定，整个设置面板点不动 |
+| 根元素 `(hitTest = false)` | 同上，子树全废 |
+| **根元素 `(hitTest = true)` + `backgroundColor = 0x00FFFFFF`** | **正常**：透明不遮挡，子树可交互 |
+
+参考对象 `TTaroMinimap` 的写法是**根元素不设 hitTest**，在内部 block 上用 `(bind hitTest "!isDragDropDisabled")`。那是它双层结构下的做法，不适用于本 mod 的单层结构。
+
+**反思**：我在「要不要拦截鼠标」这个维度上反复调整，却没有先确认 `hitTest` 是否继承。这是本该第一时间查清的基础语义，却花了四轮试错。
+
+---
+
+## 4. 会导致启动崩溃的 unbound2 语法
+
+崩溃签名统一为 `0xC0000005`（访问违例），`ui_context: EmptyWindowWithHideBelow`。
+
+### 4.1 运算符字面量作静态文本
+
+```
+(text = "-")   → 崩溃
+(text = "+")   → 崩溃
+(text = "CFG") → 安全
+(text = "M")   → 安全
+```
+
+差别在字符是否为运算符。推测 unbound 的表达式解析器把 `-`/`+` 当作运算符而非字符串内容。
+
+修法：改用绑定表达式 `(bind text "'-'")`。
+
+### 4.2 `vblock` 不是有效标签
+
+已安装的 30+ 个 unbound mod 中，仅用 `block`（180 次）和 `hblock`（29 次），**无人使用 `vblock`**。使用后不报错，但内部内容整体不渲染 —— 表现为设置面板只剩背景板、一片空白。
+
+修法：`vblock` → `block`。
+
+### 4.3 中文直接作参数值
+
+```
+(var x:str = "isZh ? '语言' : 'Lang'")        ← 安全（在 scope 内 var 声明）
+_label="isZh ? '语言' : 'Lang'"              ← 崩溃（直接作参数）
+```
+
+修法：在 `scope` 内先用 `var` 声明，再传变量名。
+
+### 4.4 文件换行符
+
+Python 在 Windows 上写文件会产生混合 CRLF/LF。本次出现 1208 个 CRLF 混入 3779 个 LF，导致解析崩溃，且表现为**全新的 callstack hash**，容易误判为代码问题。
+
+---
+
+## 5. 工程规则（已固化）
+
+### 5.1 修改 `.unbound` 后的强制校验
+
+```python
+b = open(p, 'rb').read()
+assert b.count(b'\r\n') == 0          # 纯 LF
+# 括号配平
+depth = 0
+for ch in b.decode('utf-8'):
+    if ch == '(': depth += 1
+    elif ch == ')':
+        depth -= 1
+        assert depth >= 0
+assert depth == 0
+# 每行中文都在引号内
+```
+
+写文件一律用 `open(p, 'w', encoding='utf-8', newline='\n')`。
+
+### 5.2 版本号一致性
+
+`MOD_VERSION`、blueprint 的 `version`、`test.ps1` 的断言三处必须同步。`test.ps1` 已改为校验 blueprint 字段（`rootElementId`/`name`/`after`/`unbound`），替代原先的 ModsInstaller 清单校验。
+
+### 5.3 git 卫生
+
+- 仓库存 LF，工作区为 CRLF 且无 `.gitattributes`。用 `sed -i` 或部分编辑器改文件会造成整文件 diff 假象（曾出现 374 行改动实际只改 5 行）。提交前对改动文件做 `\r\n → \n` 归一化。
+- 首次 `git status` 可能因 stat 缓存陈旧把全仓报成 modified，`git update-index --refresh` 可解。
+- `Reports/`（游戏崩溃报告）已加入 `.gitignore`。
+
+---
+
+## 6. 排查方法论复盘
+
+### 6.1 有效的做法
+
+**用移除法确定责任归属**。把 mod 完全移除后游戏正常，是最干净的归因手段，一次就排除了「环境问题」「版本问题」「其它 mod 冲突」等大量猜测。
+
+**二分时保持单一变量**。把 680KB 文件逐段缩小到 37 行的 stub，确认框架层无问题，再反向加回内容。
+
+### 6.2 走过的弯路
+
+| 错误假设 | 证伪方式 | 代价 |
+| --- | --- | --- |
+| 528KB 字典体积压垮解析器 | 字典缩到 0 仍崩溃 | 1 轮 |
+| 数据体积问题 | 同上 | — |
+| 元素定义内容问题 | stub 逐步加回到单元素仍崩溃 | 3 轮 |
+| `createParamsForAllShipsInBattle` 调用 | TTaroMinimap 等 mod 同样调用且正常 | 1 轮 |
+
+**最严重的一次失误**：枚举元素定义时正则写成 `OA_[A-Za-z_0-9]+`，**漏掉了 `APOA_` 前缀**，导致 `APOA_DraggableElement`（6900 字符，全文件最复杂元素）在好几轮里一直混在「干净」基线中而我未察觉。这使前期二分结论的可信度打了折扣。
+
+### 6.3 教训
+
+**先确认基础语义，再做二分**。`hitTest` 是否继承、`vblock` 是否为有效标签、父级尺寸如何影响子元素 —— 这些是「平台事实」，应当先查文档/对照工作正常的 mod，而不是靠在业务代码上试错。
+
+**优先与工作正常的同类实现对照**。`TTaroMinimap`、`BuildViewer`、`TTaroTeamPanel` 是现成的、在当前客户端上运行的参照物，它们的 `ForgeBlueprints` + `.unbound` 结构直接给出了正确答案。
+
+---
+
+## 7. 遗留问题
+
+| 项 | 状态 |
+| --- | --- |
+| `ModsInstaller_4_3_1` 是否仍是当前 Aslain 版本 | 未验证，不影响 ModForge 路线 |
+| 材质名表固定 255 项（硬编码于 `generate-armor-db.ps1`） | 若 15.11 引入新材质 ID，会变成 `unknown_<id>` 并被分类正则静默丢弃。`compare-armor-db.mjs` 的 armor changed 列表未见「某组变空」的异常形态，属反证而非正面确认 |
+| 6 艘新船 AP 表为空 | `Black_Hornet`、`Halcon`、`Akagi` 等，未逐一查明是原始数据缺失还是生成器未匹配 |
+| 118 艘主装倾角仍为估算值 | 客户端几何信息不足 |
+| 上游未声明 LICENSE | 发布 fork 时已显著标注非原作，保留原作者署名 |
+
+---
+
+## 8. 变更清单
+
+| 文件 | 变更 |
+| --- | --- |
+| `overmatch_constants.py` | `TARGET_GAME_VERSION` → `15.11`；`MOD_VERSION` → `0.6.0` |
+| `data/armor_overmatch.json` / `.py` | 重生成，`gameBuild=13699747`，`realm=CN` |
+| `gui/unbound2/PnFMods/APOvermatchAssistant.unbound` | 内联库重生成；根元素 `hitTest=true` + 透明背景；`(text="-")` → `(bind text)`；`vblock` → `block`；设置标签中文化；对齐与定位调整 |
+| `ForgeBlueprints/APOvermatchAssistant.xml` | **新增** |
+| `PnFMods/ModsInstaller_4_3_1/mods/APOvermatchAssistant.xml` | **删除** |
+| `tools/emit-python-armor-db.mjs` | **新增**（补 `.py` 不重新派生的缺口） |
+| `tools/compare-armor-db.mjs` | **新增**（升级差异审计） |
+| `tools/test.ps1` | 版本断言 → 15.11 / 0.6.0；校验点从 ModsInstaller 改为 blueprint |
+| `README.md` / `README.en.md` | 重写：fork 声明、15.11 国服标注、ModForge 安装与排查流程 |
+| `.gitignore` | 加入 `Reports/` |
+
+**提交**：`dce2f48`（15.11 数据）、`05c9c96`（realm 修正）、`dc4c383`（ModForge 迁移）、`0.6.0` 发版提交

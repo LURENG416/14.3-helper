@@ -1,0 +1,16 @@
+<mod name="APOvermatchAssistant" version="0.5.1" priority="0">
+  <requires installer="&gt;=1.0.0"/>
+
+  <!-- rootElementId must match the (def element ...) name inside
+       gui/unbound2/PnFMods/APOvermatchAssistant.unbound, which is
+       OA_APOvermatchAssistant. ModForge validates this at boot and skips
+       the mount when it does not resolve.
+       hitTest stays true here: the panel's own style binds hitTest so the
+       drag handler can receive mouseDown while the transparent background
+       still lets clicks through to the battle HUD. -->
+  <ubMountInBattle unbound="2"
+                   rootElementId="OA_APOvermatchAssistant"
+                   name="unbound2APOvermatchAssistant"
+                   hitTest="true"
+                   after="MainHud"/>
+</mod>

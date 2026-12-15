@@ -3,7 +3,7 @@
 (def constant TT_APOVERMATCHASSISTANT_INSTALLED "true")
 
 (def constant APOA_LOCAL_PREFS {
-	LANGUAGE: {min: 0, max: 1, step: 1, key: 'apOvermatchAssistantLanguage', default: 0},
+	LANGUAGE: {min: 0, max: 1, step: 1, key: 'apOvermatchAssistantLanguage', default: 1},
 	MODE: {min: 0, max: 1, step: 1, key: 'apOvermatchAssistantMode', default: 0},
 	SCALE: {min: 0.7, max: 1.5, step: 0.1, key: 'apOvermatchAssistantScale', default: 1},
 	DISABLE_DRAGDROP: {key: 'apOvermatchAssistantDisableDragDrop', default: false},
@@ -115,6 +115,7 @@
 	(style
 		(backgroundColor=0x01000000)
 		(zindex = "ZIndex.BACKGROUND")
+		(hitTest = true)
 	)
 
 	(mc contrast_panel
@@ -3944,6 +3945,8 @@
 	(style
 		(bind width "stageWidth")
 		(bind height "stageHeight")
+		(backgroundColor = 0x00FFFFFF)
+		(hitTest = true)
 	)
 
 	(controller $Repeat renderer='OA_TargetTracker'
@@ -4590,7 +4593,7 @@
 			(noTranslate = true)
 			(width = 26px)
 		)
-		(text = "CFG")
+		(bind text "'CFG'")
 	)
 
 	(dispatch evOASettingsToggle args="{}" dir="EventDirection.UP" on='mouseDown')
@@ -4604,6 +4607,13 @@
 		(var alphaIndex:number = "round((_backgroundAlpha - APOA_LOCAL_PREFS.BACKGROUND_ALPHA.min) / APOA_LOCAL_PREFS.BACKGROUND_ALPHA.step)")
 		(var alphaMinusIndex:number = "max(0, alphaIndex - 1)")
 		(var alphaPlusIndex:number = "min(round((APOA_LOCAL_PREFS.BACKGROUND_ALPHA.max - APOA_LOCAL_PREFS.BACKGROUND_ALPHA.min) / APOA_LOCAL_PREFS.BACKGROUND_ALPHA.step), alphaIndex + 1)")
+		(var isZh:bool = "_languageIndex == 1")
+		(var _labelLang:str = "isZh ? '语言' : 'Lang'")
+		(var _labelMode:str = "isZh ? '模式' : 'Mode'")
+		(var _labelScale:str = "isZh ? '缩放' : 'Scale'")
+		(var _labelLock:str = "isZh ? '锁定' : 'Lock'")
+		(var _labelAlpha:str = "isZh ? '透明度' : 'Alpha'")
+		(var _labelDebug:str = "isZh ? '诊断' : 'Debug'")
 	)
 
 	(bind visible "_visible")
@@ -4611,7 +4621,7 @@
 	(block
 		(style
 			(position = "absolute")
-			(left = -198px)
+			(left = -150px)
 			(top = 52px)
 			(width = 190px)
 			(height = 192px)
@@ -4625,17 +4635,17 @@
 			)
 		)
 
-		(vblock
+		(block
 			(style
 				(width = 100%)
 				(padding = [8, 8, 8, 8])
 			)
-			(element OA_SettingsToggleRow _label="'Lang'" _valueText="_languageIndex == 1 ? 'ZH' : 'EN'" _prefKey="APOA_LOCAL_PREFS.LANGUAGE.key" _nextValue="_languageIndex == 1 ? 0 : 1")
-			(element OA_SettingsToggleRow _label="'Mode'" _valueText="_displayMode == 1 ? 'Enemy' : 'My'" _prefKey="APOA_LOCAL_PREFS.MODE.key" _nextValue="_displayMode == 1 ? 0 : 1")
-			(element OA_SettingsStepRow _label="'Scale'" _valueText="toString(round(_scale * 10) / 10) + 'x'" _prefKey="APOA_LOCAL_PREFS.SCALE.key" _minusValue="scaleMinusIndex" _plusValue="scalePlusIndex")
-			(element OA_SettingsToggleRow _label="'Lock'" _valueText="_isPositionLocked ? 'ON' : 'OFF'" _prefKey="APOA_LOCAL_PREFS.DISABLE_DRAGDROP.key" _nextValue="_isPositionLocked ? 0 : 1")
-			(element OA_SettingsStepRow _label="'Alpha'" _valueText="toString(round(_backgroundAlpha * 100)) + '%'" _prefKey="APOA_LOCAL_PREFS.BACKGROUND_ALPHA.key" _minusValue="alphaMinusIndex" _plusValue="alphaPlusIndex")
-			(element OA_SettingsToggleRow _label="'Debug'" _valueText="_debugLoadedEnabled ? 'ON' : 'OFF'" _prefKey="APOA_LOCAL_PREFS.DEBUG_LOADED.key" _nextValue="_debugLoadedEnabled ? 0 : 1")
+			(element OA_SettingsToggleRow _label="_labelLang" _valueText="_languageIndex == 1 ? 'ZH' : 'EN'" _prefKey="APOA_LOCAL_PREFS.LANGUAGE.key" _nextValue="_languageIndex == 1 ? 0 : 1")
+			(element OA_SettingsToggleRow _label="_labelMode" _valueText="_displayMode == 1 ? 'Enemy' : 'My'" _prefKey="APOA_LOCAL_PREFS.MODE.key" _nextValue="_displayMode == 1 ? 0 : 1")
+			(element OA_SettingsStepRow _label="_labelScale" _valueText="toString(round(_scale * 10) / 10) + 'x'" _prefKey="APOA_LOCAL_PREFS.SCALE.key" _minusValue="scaleMinusIndex" _plusValue="scalePlusIndex")
+			(element OA_SettingsToggleRow _label="_labelLock" _valueText="_isPositionLocked ? 'ON' : 'OFF'" _prefKey="APOA_LOCAL_PREFS.DISABLE_DRAGDROP.key" _nextValue="_isPositionLocked ? 0 : 1")
+			(element OA_SettingsStepRow _label="_labelAlpha" _valueText="toString(round(_backgroundAlpha * 100)) + '%'" _prefKey="APOA_LOCAL_PREFS.BACKGROUND_ALPHA.key" _minusValue="alphaMinusIndex" _plusValue="alphaPlusIndex")
+			(element OA_SettingsToggleRow _label="_labelDebug" _valueText="_debugLoadedEnabled ? 'ON' : 'OFF'" _prefKey="APOA_LOCAL_PREFS.DEBUG_LOADED.key" _nextValue="_debugLoadedEnabled ? 0 : 1")
 			(element OA_SettingsResetRow)
 		)
 	)
@@ -4695,14 +4705,14 @@
 			(height = 24px)
 			(align = "left|middle")
 		)
-		(element OA_SettingsLabel _text="'Reset'")
-		(element OA_SettingsValueButton _text="'Position'")
+		(element OA_SettingsLabel _text="'重置'")
+		(element OA_SettingsValueButton _text="'位置'")
 	)
 )
 
 (def element OA_SettingsLabel(_text:str) layout=true
 	(style
-		(width = 58px)
+		(width = 72px)
 		(height = 22px)
 		(hitTest = false)
 	)
@@ -4711,7 +4721,7 @@
 		(style
 			(textColor = 0xFFFFFF)
 			(noTranslate = true)
-			(width = 58px)
+			(width = 72px)
 		)
 		(bind text "_text")
 	)
@@ -4737,7 +4747,7 @@
 
 (def element OA_SettingsValueButton(_text:str) layout=true
 	(style
-		(width = 94px)
+		(width = 100%)
 		(height = 20px)
 		(align = "middle|center")
 		(backgroundColor = 0x01000000)
@@ -4772,7 +4782,7 @@
 			(noTranslate = true)
 			(width = 26px)
 		)
-		(text = "-")
+		(bind text "'-'")
 	)
 	(dispatch evOASettingMinus args="{}" dir="EventDirection.UP" on='mouseDown')
 )
@@ -4793,7 +4803,7 @@
 			(noTranslate = true)
 			(width = 26px)
 		)
-		(text = "+")
+		(bind text "'+'")
 	)
 	(dispatch evOASettingPlus args="{}" dir="EventDirection.UP" on='mouseDown')
 )

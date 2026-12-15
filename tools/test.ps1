@@ -100,7 +100,7 @@ function Test-ProjectInvariants {
         "src\res_mods\PnFMods\APOvermatchAssistant\data\armor_overmatch.py",
         "src\res_mods\PnFMods\APOvermatchAssistant\data\armor_overmatch.json",
         "src\res_mods\gui\unbound2\PnFMods\APOvermatchAssistant.unbound",
-        "src\res_mods\PnFMods\ModsInstaller_4_3_1\mods\APOvermatchAssistant.xml",
+        "src\res_mods\ForgeBlueprints\APOvermatchAssistant.xml",
         "tools\ap-penetration.mjs",
         "tools\diagnose-ap-penetration.mjs"
     )
@@ -110,7 +110,7 @@ function Test-ProjectInvariants {
     }
 
     $constantsPath = Join-Path $ProjectRoot "src\res_mods\PnFMods\APOvermatchAssistant\overmatch_constants.py"
-    $installerPath = Join-Path $ProjectRoot "src\res_mods\PnFMods\ModsInstaller_4_3_1\mods\APOvermatchAssistant.xml"
+    $blueprintPath = Join-Path $ProjectRoot "src\res_mods\ForgeBlueprints\APOvermatchAssistant.xml"
     $unboundPath = Join-Path $ProjectRoot "src\res_mods\gui\unbound2\PnFMods\APOvermatchAssistant.unbound"
     $dataPath = Join-Path $ProjectRoot "src\res_mods\PnFMods\APOvermatchAssistant\data\armor_overmatch.json"
 
@@ -125,27 +125,34 @@ function Test-ProjectInvariants {
         throw "TARGET_GAME_VERSION must remain 15.11, actual=$targetGameVersion."
     }
 
-    [xml]$installerXml = Get-Content -LiteralPath $installerPath -Raw
-    $installerVersion = $installerXml.code.check.version
-    if ($constantVersion -ne $installerVersion) {
-        throw "Version mismatch: overmatch_constants.py has $constantVersion but APOvermatchAssistant.xml has $installerVersion"
+    # The mod ships as a ModForge blueprint: ModForge owns gui/battle_elements.xml
+    # and rebuilds it from its own manifests, so a ModsInstaller patch would be
+    # overwritten on the next boot.
+    [xml]$blueprintXml = Get-Content -LiteralPath $blueprintPath -Raw
+    if ($blueprintXml.mod.name -ne "APOvermatchAssistant") {
+        throw "ForgeBlueprints/APOvermatchAssistant.xml mod name must be APOvermatchAssistant."
     }
-    if ($installerXml.code.target_File.file -ne "gui/battle_elements.xml") {
-        throw "APOvermatchAssistant.xml must patch gui/battle_elements.xml."
+    if ($blueprintXml.mod.version -ne $constantVersion) {
+        throw "Version mismatch: overmatch_constants.py has $constantVersion but the ForgeBlueprint has $($blueprintXml.mod.version)"
     }
-    $battleElement = $installerXml.code.target_File.root_Node.find_Node.insert.element
-    if ($battleElement.elementName -ne "OA_APOvermatchAssistant") {
-        throw "APOvermatchAssistant.xml elementName must mount OA_APOvermatchAssistant."
+    $mount = $blueprintXml.mod.ubMountInBattle
+    if ($null -eq $mount) {
+        throw "ForgeBlueprints/APOvermatchAssistant.xml must declare <ubMountInBattle>."
     }
-    if ($battleElement.name -ne "unbound2APOvermatchAssistant") {
-        throw "APOvermatchAssistant.xml element name must be unbound2APOvermatchAssistant."
+    if ($mount.rootElementId -ne "OA_APOvermatchAssistant") {
+        throw "ubMountInBattle rootElementId must be OA_APOvermatchAssistant, exactly matching the (def element ...) in the .unbound file."
     }
-    $insertPosition = $installerXml.code.target_File.root_Node.find_Node.insert.attrs.position
-    if ($insertPosition.insert -ne "after_node" -or $insertPosition.value_1 -ne "MainHud") {
-        throw "APOvermatchAssistant.xml should insert the UI element after MainHud."
+    if ($mount.name -ne "unbound2APOvermatchAssistant") {
+        throw "ubMountInBattle name must be unbound2APOvermatchAssistant."
+    }
+    if ($mount.after -ne "MainHud") {
+        throw "ubMountInBattle must mount after MainHud."
+    }
+    if ($mount.unbound -ne "2") {
+        throw "ubMountInBattle must target unbound2."
     }
     if (Test-Path -LiteralPath (Join-Path $ProjectRoot "src\res_mods\gui\battle_elements.xml")) {
-        throw "Source package must not include static gui\battle_elements.xml; ModsInstaller_4_3_1 should patch the live file."
+        throw "Source package must not include static gui\battle_elements.xml; ModForge rebuilds the live file from its blueprints."
     }
 
     $requiredUnboundPatterns = @(
@@ -475,7 +482,7 @@ try {
             "res_mods/PnFMods/APOvermatchAssistant/overmatch_rules.py",
             "res_mods/PnFMods/APOvermatchAssistant/overmatch_utils.py",
             "res_mods/gui/unbound2/PnFMods/APOvermatchAssistant.unbound",
-            "res_mods/PnFMods/ModsInstaller_4_3_1/mods/APOvermatchAssistant.xml"
+            "res_mods/ForgeBlueprints/APOvermatchAssistant.xml"
         )
 
         foreach ($entry in $requiredEntries) {

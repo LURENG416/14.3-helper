@@ -17,3 +17,6 @@ wowsunpack-git/
 .idea/
 Thumbs.db
 Desktop.ini
+
+# Game crash reports copied in for debugging.
+Reports/

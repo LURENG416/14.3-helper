@@ -1,10 +1,27 @@
-# 14.3-helper
+# 14.3-helper (CN 15.11 port)
 
 [中文](README.md)
 
 `14.3-helper` is an in-battle UI mod for World of Warships. It reads your selected shell, locked target, ship data, and the local armor database, then shows whether that shell can overmatch or penetrate key armor areas.
 
-The current release package is standalone. When installed through Aslain `Custom_mods`, it does not require TTaro, PnFMods, or any other helper mod to be installed first.
+> **Current version: `0.6.0`, built for World of Warships CN (360) 15.11.0 / build `13699747`**
+>
+> This repository is derived from [machinemadefibre-bot/14.3-helper](https://github.com/machinemadefibre-bot/14.3-helper) and **is not the original project**. The original author is **Fibre**. See "About this fork" below.
+
+## About this fork
+
+This is a **fork**, not a version maintained by the original author.
+
+| | |
+| --- | --- |
+| Upstream | <https://github.com/machinemadefibre-bot/14.3-helper> |
+| Original author | Fibre |
+| Work in this fork | CN 15.11 client port; switched to a ModForge blueprint mount; fixed launch crashes and the settings panel; regenerated 15.11 armor data |
+| Target client | **CN (360)** 15.11.0 / build `13699747` |
+
+**Please differentiate**: if you play on another region or client version, prefer the upstream release. The armor data here was extracted from the CN 15.11 client with `meta.realm = CN`; values may not match other regions.
+
+**Licensing**: upstream declares no LICENSE at this time. This fork keeps the original author's attribution and the full commit history, and removes no copyright notices. If the original author objects to redistribution, this branch will be adjusted or taken down.
 
 ## Features
 
@@ -44,31 +61,93 @@ If the top-left TTaro settings panel is visible, `14.3-helper` can also be selec
 
 ## Installation
 
-### Aslain Custom Mods
+### Prerequisite
 
-1. Download the Aslain zip from GitHub Releases, for example `14.3-helper_v0.5.1_Aslain-patch15.8.zip`.
-2. Put the zip file directly into:
+This mod runs on **ModForge**. It ships as an implicit component of the Aslain manager (`Implicit_modforge`), so if you have ever installed any mod through Aslain's Mod Manager you already have it.
+
+Check your game folder for:
+
+```text
+World of Warships\bin\<build>\res_mods\PnFMods\ModForge\
+World of Warships\bin\<build>\res_mods\gui\unbound\mods\
+```
+
+If neither exists, install any Aslain mod once, or obtain ModForge separately.
+
+### Option 1: Aslain Custom_mods (recommended)
+
+1. Download `14.3-helper_v0.6.0_Aslain-patch15.11.zip` from Releases.
+2. Put the zip verbatim into:
 
 ```text
 World of Warships\Aslain_Modpack\Custom_mods
 ```
 
-3. Run the Aslain Modpack installer.
-4. Enter a battle and check the floating panel, settings button, and target-lock display.
+3. Open **Aslain's WoWs Mod Manager**, keep any selection (or your usual one), and run the install.
+4. Start the game and enter a battle to verify.
 
-The zip starts at `res_mods\...`, so placing it in `Custom_mods` is enough for a one-pass install.
+The zip starts at `res_mods\...`, and the manager unpacks it into the correct `bin\<build>\res_mods`.
 
-If an older same-name install skipped the UI patch, installing `0.5.1` forces ModsInstaller to run the patch again. To diagnose a missing battle panel, check whether `res_mods\gui\battle_elements.xml` contains `elementName="OA_APOvermatchAssistant"`.
+### Option 2: Manual extraction
 
-### Local Test Install
+Extract the zip straight into:
 
-From the repository root:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\install-local.ps1 -GameDir "S:\SteamLibrary\steamapps\common\World of Warships"
+```text
+World of Warships\bin\13699747\res_mods\
 ```
 
-The script copies the files into the latest numeric `bin\<version>\res_mods` folder. If `gui\battle_elements.xml` already exists there, it also patches the `OA_APOvermatchAssistant` battle UI entry directly; otherwise the bundled `ModsInstaller_4_3_1` will patch it when the game starts.
+After extraction these must exist:
+
+```text
+bin\13699747\res_mods\ForgeBlueprints\APOvermatchAssistant.xml
+bin\13699747\res_mods\gui\unbound2\PnFMods\APOvermatchAssistant.unbound
+bin\13699747\res_mods\PnFMods\APOvermatchAssistant\Main.py
+bin\13699747\res_mods\PnFMods\APOvermatchAssistant\data\armor_overmatch.py
+... (remaining overmatch_*.py and data/armor_overmatch.json)
+```
+
+On startup ModForge scans `ForgeBlueprints\` and mounts `OA_APOvermatchAssistant` into `gui\battle_elements.xml` right after `MainHud`.
+
+### Verifying the install
+
+In battle, lock an enemy non-submarine ship; the floating panel should appear on the right-center of the screen. If not, check in order:
+
+1. **Files present** — confirm the four paths listed above.
+2. **Mount applied** — open `bin\<build>\res_mods\gui\battle_elements.xml` and search for `elementName="OA_APOvermatchAssistant"`. There should be **exactly one** matching `<element>`.
+3. **ModForge recognised it** — open `World of Warships\profile\python.log` and search `APOvermatchAssistant`. Expected:
+
+```text
+[ModForge] NN. APOvermatchAssistant 0.6.0 (priority 0)
+[ModForge] 'APOvermatchAssistant': insert on gui/battle_elements.xml;
+```
+
+This error means the blueprint's `rootElementId` does not match the `(def element ...)` name in the `.unbound` file:
+
+```text
+element 'unbound2APOvermatchAssistant' elementName='...' matches no (def element ...) under gui/unbound2/
+```
+
+4. **Conflicts** — inspect ModForge's `done in ... installed=...` summary and ensure `conflicts=` is zero.
+
+### Uninstall
+
+Delete these three items; other mods are unaffected:
+
+```text
+bin\<build>\res_mods\ForgeBlueprints\APOvermatchAssistant.xml
+bin\<build>\res_mods\gui\unbound2\PnFMods\APOvermatchAssistant.unbound
+bin\<build>\res_mods\PnFMods\APOvermatchAssistant\
+```
+
+The entry in `gui\battle_elements.xml` is cleaned up automatically by ModForge on the next start.
+
+## Difference from older installs (important)
+
+`0.5.x` and earlier used the **ModsInstaller** route, writing the mount entry under `PnFMods\ModsInstaller_4_3_1\mods\`. From `0.6.0` the mod uses a **ModForge blueprint**.
+
+The reason: ModForge rebuilds `gui\battle_elements.xml` from the pristine file on every boot and only writes elements declared by its own manifests. The old route got overwritten, and the `installed_mods.xml` record made ModsInstaller believe it was already installed so it never re-added the entry — the panel never appeared.
+
+If you previously installed `0.5.x`, delete the old `PnFMods\ModsInstaller_4_3_1\mods\APOvermatchAssistant.xml` before installing the new version.
 
 ## Build
 
@@ -90,22 +169,22 @@ Build the Aslain package:
 powershell -ExecutionPolicy Bypass -File .\tools\build.ps1
 ```
 
-The build script prompts for the game patch suffix. Press Enter to use the project target game version `15.8`, or pass it explicitly:
+The build script prompts for the game patch suffix. Press Enter to use the project target game version `15.11`, or pass it explicitly:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\build.ps1 -PatchVersion 15.8
+powershell -ExecutionPolicy Bypass -File .\tools\build.ps1 -PatchVersion 15.11
 ```
 
 Example output:
 
 ```text
-dist\14.3-helper_v0.5.1_Aslain-patch15.8.zip
+dist\14.3-helper_v0.6.0_Aslain-patch15.11.zip
 ```
 
 To build and copy the exact package into Aslain `Custom_mods` in one step:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\build.ps1 -PatchVersion 15.8 -AslainCustomModsDir "S:\SteamLibrary\steamapps\common\World of Warships\Aslain_Modpack\Custom_mods"
+powershell -ExecutionPolicy Bypass -File .\tools\build.ps1 -PatchVersion 15.11 -AslainCustomModsDir "S:\SteamLibrary\steamapps\common\World of Warships\Aslain_Modpack\Custom_mods"
 ```
 
 ## Updating Armor Data

@@ -2,9 +2,9 @@
   "schema": 3,
   "meta": {
     "name": "14.3-helper",
-    "gameBuild": "13187581",
-    "realm": "ASIA",
-    "generatedAt": "2026-09-08T12:59:53",
+    "gameBuild": "13699747",
+    "realm": "CN",
+    "generatedAt": "2026-12-15T09:57:17",
     "source": "wowsunpack GameParams JSON, streamed per ship",
     "notes": "Armor groups are refined from armor geometry where available: deck uses broad outer horizontal deck surfaces (carriers use the highest flight deck), side uses longitudinal side surfaces from visible side or casemate armor while excluding transverse bulkheads, local superstructure/turret faces, and lower belt extensions, mainBelt is extracted from central citadel belt geometry and stores both vertical inclination and horizontal heading-relative angle ranges; when measured main belt geometry is unavailable, the existing belt value or side armor fallback uses a complete 0 degree estimated angle range, submarines use all positive final-hull armor values for hull armor because positional geometry is not useful there, bow/stern values conservatively remove values not visible in end plating positions, extended belt separately keeps near-waterline Bow_Belt and St_Belt plates as fore and aft armor belt groups, and destroyers preserve their strongest original side value because their thickest main hull plating counts as outer side armor. Deck uses a representative weather-deck thickness rather than every deck-like material. Side means upper side plating above the main armor belt. Main belt records without measured geometry keep a complete 0 degree estimated angle range, and ships with side armor but no main belt fall back to side armor. Known armor-viewer corrections are applied for ships whose side material is not separable from client collision material groups. Armor groups are classified from collision material IDs. Deck uses a representative weather-deck thickness rather than every deck-like material. Main belt uses citadel belt materials first, then separated belt materials, then strongest side armor as a first-pass proxy. Main-gun HE/SAP penetration is resolved from projectile alphaPiercingHE/alphaPiercingCS. Main-gun AP stores unpacked shell parameters and a deterministic approximate penetration table for in-battle main-belt checks."
   },
@@ -1403,6 +1403,60 @@
           "headingAngleDeg": {
             "min": 0,
             "max": 8.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PASA918_Black_Hornet": {
+      "name": "PASA918_Black_Hornet",
+      "aliases": [
+        "PASA918_Black_Hornet",
+        "PASA918",
+        "3332356080"
+      ],
+      "mainGunCaliberMm": null,
+      "mainGunHePenMm": null,
+      "mainGunSapPenMm": null,
+      "mainGunAp": null,
+      "armor": {
+        "bowStern": {
+          "bow": [
+            19
+          ],
+          "stern": [
+            19,
+            28
+          ]
+        },
+        "deck": {
+          "values": [
+            25
+          ]
+        },
+        "side": {
+          "values": [
+            40
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            102
+          ],
+          "inclinationDeg": {
+            "min": 1,
+            "max": 21,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0,
+            "max": 8,
             "estimated": false
           }
         },
@@ -6638,10 +6692,7 @@
         },
         "side": {
           "values": [
-            38,
-            51,
-            181,
-            307
+            38
           ]
         },
         "mainBelt": {
@@ -6649,14 +6700,14 @@
             297
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 15,
+            "max": 22.5,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 8,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -8631,6 +8682,131 @@
             "impactAngleDeg": 34.1,
             "flightTimeSec": 52.54,
             "velocityMps": 379.9
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            38
+          ]
+        },
+        "side": {
+          "values": [
+            38
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            297
+          ],
+          "inclinationDeg": {
+            "min": 15,
+            "max": 22.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 8,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PASB950_Forged_New_Jersey": {
+      "name": "PASB950_Forged_New_Jersey",
+      "aliases": [
+        "PASB950_Forged_New_Jersey",
+        "PASB950",
+        "3298768880"
+      ],
+      "mainGunCaliberMm": 406,
+      "mainGunHePenMm": 68,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PAPA250_NEW_JERSEY_406MM_AP_MK_8",
+        "caliberMm": 406,
+        "caliberM": 0.406,
+        "massKg": 1225,
+        "muzzleVelocityMps": 762,
+        "krupp": 2520,
+        "airDrag": 0.352,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 68,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 847.6,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 762
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 697.9,
+            "horizontalPenetrationMm": 36.3,
+            "impactAngleDeg": 3,
+            "flightTimeSec": 7.02,
+            "velocityMps": 661.9
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 574.7,
+            "horizontalPenetrationMm": 72.7,
+            "impactAngleDeg": 7.3,
+            "flightTimeSec": 14.96,
+            "velocityMps": 575
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 473.2,
+            "horizontalPenetrationMm": 107.6,
+            "impactAngleDeg": 13.1,
+            "flightTimeSec": 23.78,
+            "velocityMps": 499.5
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 389.6,
+            "horizontalPenetrationMm": 137.8,
+            "impactAngleDeg": 20.7,
+            "flightTimeSec": 33.45,
+            "velocityMps": 433.9
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 320.8,
+            "horizontalPenetrationMm": 159.1,
+            "impactAngleDeg": 29.7,
+            "flightTimeSec": 43.9,
+            "velocityMps": 376.9
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 264.2,
+            "horizontalPenetrationMm": 168.1,
+            "impactAngleDeg": 39.5,
+            "flightTimeSec": 55.08,
+            "velocityMps": 327.4
           }
         ]
       },
@@ -14481,6 +14657,131 @@
         }
       }
     },
+    "PASC717_Honolulu": {
+      "name": "PASC717_Honolulu",
+      "aliases": [
+        "PASC717_Honolulu",
+        "PASC717",
+        "3543054320"
+      ],
+      "mainGunCaliberMm": 152,
+      "mainGunHePenMm": 25,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PAPA191_152MM_AP_HONOLULU",
+        "caliberMm": 152,
+        "caliberM": 0.152,
+        "massKg": 59,
+        "muzzleVelocityMps": 762,
+        "krupp": 2445,
+        "airDrag": 0.322,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 8.5,
+        "hasCap": true,
+        "detonatorThresholdMm": 25,
+        "detonatorSec": 0.01,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 290.2,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 762
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 242.9,
+            "horizontalPenetrationMm": 12.4,
+            "impactAngleDeg": 2.9,
+            "flightTimeSec": 6.98,
+            "velocityMps": 669.9
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 203.4,
+            "horizontalPenetrationMm": 24.9,
+            "impactAngleDeg": 7,
+            "flightTimeSec": 14.8,
+            "velocityMps": 589
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 170.3,
+            "horizontalPenetrationMm": 36.9,
+            "impactAngleDeg": 12.5,
+            "flightTimeSec": 23.44,
+            "velocityMps": 517.8
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 142.5,
+            "horizontalPenetrationMm": 47.6,
+            "impactAngleDeg": 19.5,
+            "flightTimeSec": 32.86,
+            "velocityMps": 455.2
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 119.3,
+            "horizontalPenetrationMm": 55.6,
+            "impactAngleDeg": 27.8,
+            "flightTimeSec": 43.02,
+            "velocityMps": 400.2
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 99.9,
+            "horizontalPenetrationMm": 60,
+            "impactAngleDeg": 36.9,
+            "flightTimeSec": 53.87,
+            "velocityMps": 351.8
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            16
+          ],
+          "stern": [
+            16
+          ]
+        },
+        "deck": {
+          "values": [
+            25
+          ]
+        },
+        "side": {
+          "values": [
+            16
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            127
+          ],
+          "inclinationDeg": {
+            "min": 1,
+            "max": 2.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0,
+            "max": 2.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
     "PASC718_AZUR_Montpelier": {
       "name": "PASC718_AZUR_Montpelier",
       "aliases": [
@@ -15096,6 +15397,131 @@
           "headingAngleDeg": {
             "min": 0.5,
             "max": 6.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PASC738_Houston": {
+      "name": "PASC738_Houston",
+      "aliases": [
+        "PASC738_Houston",
+        "PASC738",
+        "3521034224"
+      ],
+      "mainGunCaliberMm": 203,
+      "mainGunHePenMm": 34,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PAPA253_203MM_AP_HOUSTON",
+        "caliberMm": 203,
+        "caliberM": 0.203,
+        "massKg": 122.4,
+        "muzzleVelocityMps": 823,
+        "krupp": 3000,
+        "airDrag": 0.349,
+        "ricochetAtDeg": 60,
+        "alwaysRicochetAtDeg": 67.5,
+        "normalizationDeg": 7,
+        "hasCap": true,
+        "detonatorThresholdMm": 34,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 480.8,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 823
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 396.5,
+            "horizontalPenetrationMm": 17.6,
+            "impactAngleDeg": 2.5,
+            "flightTimeSec": 6.5,
+            "velocityMps": 715.8
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 327,
+            "horizontalPenetrationMm": 35.4,
+            "impactAngleDeg": 6.2,
+            "flightTimeSec": 13.84,
+            "velocityMps": 622.5
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 269.7,
+            "horizontalPenetrationMm": 52.7,
+            "impactAngleDeg": 11.3,
+            "flightTimeSec": 21.99,
+            "velocityMps": 541.4
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 222.5,
+            "horizontalPenetrationMm": 68.2,
+            "impactAngleDeg": 17.8,
+            "flightTimeSec": 30.92,
+            "velocityMps": 470.9
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 183.5,
+            "horizontalPenetrationMm": 80.2,
+            "impactAngleDeg": 25.9,
+            "flightTimeSec": 40.57,
+            "velocityMps": 409.5
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 151.3,
+            "horizontalPenetrationMm": 86.8,
+            "impactAngleDeg": 35,
+            "flightTimeSec": 50.88,
+            "velocityMps": 356.2
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            27
+          ],
+          "stern": [
+            27
+          ]
+        },
+        "deck": {
+          "values": [
+            27
+          ]
+        },
+        "side": {
+          "values": [
+            27
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            95
+          ],
+          "inclinationDeg": {
+            "min": 4,
+            "max": 8.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 7,
+            "max": 9,
             "estimated": false
           }
         },
@@ -19323,6 +19749,131 @@
         }
       }
     },
+    "PASD910_Gold_Somers": {
+      "name": "PASD910_Gold_Somers",
+      "aliases": [
+        "PASD910_Gold_Somers",
+        "PASD910",
+        "3340646384"
+      ],
+      "mainGunCaliberMm": 127,
+      "mainGunHePenMm": 21,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PAPA113_127mm_AP_SOMERS",
+        "caliberMm": 127,
+        "caliberM": 0.127,
+        "massKg": 25,
+        "muzzleVelocityMps": 792,
+        "krupp": 2598,
+        "airDrag": 0.347,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 10,
+        "hasCap": true,
+        "detonatorThresholdMm": 21,
+        "detonatorSec": 0.01,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 218,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 792
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 180,
+            "horizontalPenetrationMm": 8.6,
+            "impactAngleDeg": 2.7,
+            "flightTimeSec": 6.75,
+            "velocityMps": 689.4
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 148.6,
+            "horizontalPenetrationMm": 17.3,
+            "impactAngleDeg": 6.7,
+            "flightTimeSec": 14.37,
+            "velocityMps": 600
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 122.7,
+            "horizontalPenetrationMm": 25.7,
+            "impactAngleDeg": 12.1,
+            "flightTimeSec": 22.83,
+            "velocityMps": 522.3
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 101.3,
+            "horizontalPenetrationMm": 33.1,
+            "impactAngleDeg": 19.1,
+            "flightTimeSec": 32.09,
+            "velocityMps": 454.6
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 83.6,
+            "horizontalPenetrationMm": 38.7,
+            "impactAngleDeg": 27.6,
+            "flightTimeSec": 42.1,
+            "velocityMps": 395.7
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 69.1,
+            "horizontalPenetrationMm": 41.5,
+            "impactAngleDeg": 36.9,
+            "flightTimeSec": 52.8,
+            "velocityMps": 344.4
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            19
+          ],
+          "stern": [
+            19
+          ]
+        },
+        "deck": {
+          "values": [
+            19
+          ]
+        },
+        "side": {
+          "values": [
+            19
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            19
+          ],
+          "inclinationDeg": {
+            "min": 1.5,
+            "max": 37.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0,
+            "max": 3.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
     "PASD913_Gearing_1945": {
       "name": "PASD913_Gearing_1945",
       "aliases": [
@@ -20077,61 +20628,6 @@
         "PASX003_Liberty",
         "PASX003",
         "4291049456"
-      ],
-      "mainGunCaliberMm": null,
-      "mainGunHePenMm": null,
-      "mainGunSapPenMm": null,
-      "mainGunAp": null,
-      "armor": {
-        "bowStern": {
-          "bow": [
-            10,
-            14
-          ],
-          "stern": [
-            10,
-            13
-          ]
-        },
-        "deck": {
-          "values": [
-            14
-          ]
-        },
-        "side": {
-          "values": [
-            18
-          ]
-        },
-        "mainBelt": {
-          "values": [
-            18
-          ],
-          "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
-          },
-          "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
-          }
-        },
-        "extendedBowSternBelt": {
-          "present": false,
-          "values": [],
-          "bow": [],
-          "stern": []
-        }
-      }
-    },
-    "PASX004_Liberty_modern": {
-      "name": "PASX004_Liberty_modern",
-      "aliases": [
-        "PASX004_Liberty_modern",
-        "PASX004",
-        "4290000880"
       ],
       "mainGunCaliberMm": null,
       "mainGunHePenMm": null,
@@ -25901,6 +26397,133 @@
         }
       }
     },
+    "PBSB908_NL_Prince_of_Wales": {
+      "name": "PBSB908_NL_Prince_of_Wales",
+      "aliases": [
+        "PBSB908_NL_Prince_of_Wales",
+        "PBSB908",
+        "3342809040"
+      ],
+      "mainGunCaliberMm": 356,
+      "mainGunHePenMm": 89,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PBPA153_356MM_AP_PRINCE_OF_WALES",
+        "caliberMm": 356,
+        "caliberM": 0.356,
+        "massKg": 590,
+        "muzzleVelocityMps": 757,
+        "krupp": 2295,
+        "airDrag": 0.26,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 59,
+        "detonatorSec": 0.015,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 531.8,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 757
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 460.7,
+            "horizontalPenetrationMm": 23,
+            "impactAngleDeg": 2.9,
+            "flightTimeSec": 6.95,
+            "velocityMps": 682.2
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 399.1,
+            "horizontalPenetrationMm": 46.1,
+            "impactAngleDeg": 6.6,
+            "flightTimeSec": 14.58,
+            "velocityMps": 614.8
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 345.8,
+            "horizontalPenetrationMm": 68.6,
+            "impactAngleDeg": 11.4,
+            "flightTimeSec": 22.88,
+            "velocityMps": 554.1
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 299.5,
+            "horizontalPenetrationMm": 89.4,
+            "impactAngleDeg": 17.4,
+            "flightTimeSec": 31.84,
+            "velocityMps": 499.4
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 259.5,
+            "horizontalPenetrationMm": 106.7,
+            "impactAngleDeg": 24.3,
+            "flightTimeSec": 41.42,
+            "velocityMps": 450.1
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 224.8,
+            "horizontalPenetrationMm": 119,
+            "impactAngleDeg": 32,
+            "flightTimeSec": 51.61,
+            "velocityMps": 405.6
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            25
+          ],
+          "stern": [
+            25
+          ]
+        },
+        "deck": {
+          "values": [
+            32
+          ]
+        },
+        "side": {
+          "values": [
+            32,
+            356,
+            381
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            381
+          ],
+          "inclinationDeg": {
+            "min": 1,
+            "max": 16.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 3,
+            "max": 9,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
     "PBSB909_Black_Marlborough": {
       "name": "PBSB909_Black_Marlborough",
       "aliases": [
@@ -26149,6 +26772,140 @@
           "values": [],
           "bow": [],
           "stern": []
+        }
+      }
+    },
+    "PBSB918_NY_Vanguard": {
+      "name": "PBSB918_NY_Vanguard",
+      "aliases": [
+        "PBSB918_NY_Vanguard",
+        "PBSB918",
+        "3332323280"
+      ],
+      "mainGunCaliberMm": 381,
+      "mainGunHePenMm": 95,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PBPA072_381MM_AP_VANGUARD",
+        "caliberMm": 381,
+        "caliberM": 0.381,
+        "massKg": 879,
+        "muzzleVelocityMps": 804,
+        "krupp": 2400,
+        "airDrag": 0.3163,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 64,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 740,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 804
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 621.4,
+            "horizontalPenetrationMm": 28.4,
+            "impactAngleDeg": 2.6,
+            "flightTimeSec": 6.61,
+            "velocityMps": 708.4
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 521.9,
+            "horizontalPenetrationMm": 57.1,
+            "impactAngleDeg": 6.3,
+            "flightTimeSec": 14,
+            "velocityMps": 624.3
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 438.3,
+            "horizontalPenetrationMm": 84.9,
+            "impactAngleDeg": 11.2,
+            "flightTimeSec": 22.16,
+            "velocityMps": 550.1
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 368.1,
+            "horizontalPenetrationMm": 110.3,
+            "impactAngleDeg": 17.4,
+            "flightTimeSec": 31.04,
+            "velocityMps": 484.7
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 309.1,
+            "horizontalPenetrationMm": 130.6,
+            "impactAngleDeg": 25,
+            "flightTimeSec": 40.61,
+            "velocityMps": 427.1
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 259.6,
+            "horizontalPenetrationMm": 143.3,
+            "impactAngleDeg": 33.5,
+            "flightTimeSec": 50.83,
+            "velocityMps": 376.3
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            32
+          ]
+        },
+        "side": {
+          "values": [
+            32,
+            343,
+            356
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            356
+          ],
+          "inclinationDeg": {
+            "min": 1.5,
+            "max": 12.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 4.5,
+            "max": 8.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            32,
+            64
+          ],
+          "bow": [
+            64
+          ],
+          "stern": [
+            32
+          ]
         }
       }
     },
@@ -37101,6 +37858,256 @@
         }
       }
     },
+    "PFSB918_Black_Flandre": {
+      "name": "PFSB918_Black_Flandre",
+      "aliases": [
+        "PFSB918_Black_Flandre",
+        "PFSB918",
+        "3332323152"
+      ],
+      "mainGunCaliberMm": 380,
+      "mainGunHePenMm": 63,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PFPA075_380MM_AP_FLANDRE",
+        "caliberMm": 380,
+        "caliberM": 0.38,
+        "massKg": 885,
+        "muzzleVelocityMps": 830,
+        "krupp": 2347,
+        "airDrag": 0.2791,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 63,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 761.8,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 830
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 653.1,
+            "horizontalPenetrationMm": 27.4,
+            "impactAngleDeg": 2.4,
+            "flightTimeSec": 6.36,
+            "velocityMps": 742.3
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 559.8,
+            "horizontalPenetrationMm": 55.1,
+            "impactAngleDeg": 5.6,
+            "flightTimeSec": 13.39,
+            "velocityMps": 663.9
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 479.9,
+            "horizontalPenetrationMm": 82.3,
+            "impactAngleDeg": 9.9,
+            "flightTimeSec": 21.07,
+            "velocityMps": 593.8
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 411.4,
+            "horizontalPenetrationMm": 107.7,
+            "impactAngleDeg": 15.2,
+            "flightTimeSec": 29.39,
+            "velocityMps": 531.1
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 352.6,
+            "horizontalPenetrationMm": 129.7,
+            "impactAngleDeg": 21.6,
+            "flightTimeSec": 38.32,
+            "velocityMps": 475
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 302.3,
+            "horizontalPenetrationMm": 146.1,
+            "impactAngleDeg": 28.9,
+            "flightTimeSec": 47.82,
+            "velocityMps": 424.8
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            32
+          ]
+        },
+        "side": {
+          "values": [
+            32
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            350
+          ],
+          "inclinationDeg": {
+            "min": 18.5,
+            "max": 19,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 8,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PFSB928_NY_Gascogne": {
+      "name": "PFSB928_NY_Gascogne",
+      "aliases": [
+        "PFSB928_NY_Gascogne",
+        "PFSB928",
+        "3321837392"
+      ],
+      "mainGunCaliberMm": 380,
+      "mainGunHePenMm": 63,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PFPA046_380MM_AP_GASCOGNE",
+        "caliberMm": 380,
+        "caliberM": 0.38,
+        "massKg": 885,
+        "muzzleVelocityMps": 830,
+        "krupp": 2347,
+        "airDrag": 0.2791,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 63,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 761.8,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 830
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 653.1,
+            "horizontalPenetrationMm": 27.4,
+            "impactAngleDeg": 2.4,
+            "flightTimeSec": 6.36,
+            "velocityMps": 742.3
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 559.8,
+            "horizontalPenetrationMm": 55.1,
+            "impactAngleDeg": 5.6,
+            "flightTimeSec": 13.39,
+            "velocityMps": 663.9
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 479.9,
+            "horizontalPenetrationMm": 82.3,
+            "impactAngleDeg": 9.9,
+            "flightTimeSec": 21.07,
+            "velocityMps": 593.8
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 411.4,
+            "horizontalPenetrationMm": 107.7,
+            "impactAngleDeg": 15.2,
+            "flightTimeSec": 29.39,
+            "velocityMps": 531.1
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 352.6,
+            "horizontalPenetrationMm": 129.7,
+            "impactAngleDeg": 21.6,
+            "flightTimeSec": 38.32,
+            "velocityMps": 475
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 302.3,
+            "horizontalPenetrationMm": 146.1,
+            "impactAngleDeg": 28.9,
+            "flightTimeSec": 47.82,
+            "velocityMps": 424.8
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            32
+          ]
+        },
+        "side": {
+          "values": [
+            32
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            320
+          ],
+          "inclinationDeg": {
+            "min": 16,
+            "max": 16,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 2,
+            "max": 9,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
     "PFSC101_Bougainville": {
       "name": "PFSC101_Bougainville",
       "aliases": [
@@ -40059,9 +41066,7 @@
         },
         "side": {
           "values": [
-            25,
-            32,
-            180
+            32
           ]
         },
         "mainBelt": {
@@ -40069,14 +41074,14 @@
             180
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 19.5,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 8,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -44145,6 +45150,69 @@
           ],
           "stern": [
             90
+          ]
+        }
+      }
+    },
+    "PGSA111_Oswald_Boelcke": {
+      "name": "PGSA111_Oswald_Boelcke",
+      "aliases": [
+        "PGSA111_Oswald_Boelcke",
+        "PGSA111",
+        "4178556720"
+      ],
+      "mainGunCaliberMm": null,
+      "mainGunHePenMm": null,
+      "mainGunSapPenMm": null,
+      "mainGunAp": null,
+      "armor": {
+        "bowStern": {
+          "bow": [
+            19,
+            50
+          ],
+          "stern": [
+            19,
+            50
+          ]
+        },
+        "deck": {
+          "values": [
+            50
+          ]
+        },
+        "side": {
+          "values": [
+            150
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            38
+          ],
+          "inclinationDeg": {
+            "min": 5.5,
+            "max": 42.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 1,
+            "max": 10,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            60,
+            120
+          ],
+          "bow": [
+            60,
+            120
+          ],
+          "stern": [
+            120
           ]
         }
       }
@@ -49338,8 +50406,7 @@
         "side": {
           "values": [
             20,
-            100,
-            250
+            35
           ]
         },
         "mainBelt": {
@@ -49347,14 +50414,14 @@
             330
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 16,
+            "max": 16,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 2,
+            "max": 9,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -60637,6 +61704,665 @@
         }
       }
     },
+    "PHSB010_Neptunus": {
+      "name": "PHSB010_Neptunus",
+      "aliases": [
+        "PHSB010_Neptunus",
+        "PHSB010",
+        "4284430096"
+      ],
+      "mainGunCaliberMm": 420,
+      "mainGunHePenMm": 70,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PHPA920_420MM_AP_NEPTUNUS",
+        "caliberMm": 420,
+        "caliberM": 0.42,
+        "massKg": 1220,
+        "muzzleVelocityMps": 800,
+        "krupp": 2415,
+        "airDrag": 0.2994,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 70,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 835.4,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 800
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 708.1,
+            "horizontalPenetrationMm": 32.4,
+            "impactAngleDeg": 2.6,
+            "flightTimeSec": 6.62,
+            "velocityMps": 709.7
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 600.3,
+            "horizontalPenetrationMm": 65,
+            "impactAngleDeg": 6.2,
+            "flightTimeSec": 13.99,
+            "velocityMps": 629.6
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 508.8,
+            "horizontalPenetrationMm": 96.8,
+            "impactAngleDeg": 11,
+            "flightTimeSec": 22.08,
+            "velocityMps": 558.5
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 431.3,
+            "horizontalPenetrationMm": 126,
+            "impactAngleDeg": 17,
+            "flightTimeSec": 30.88,
+            "velocityMps": 495.5
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 365.6,
+            "horizontalPenetrationMm": 150,
+            "impactAngleDeg": 24.2,
+            "flightTimeSec": 40.34,
+            "velocityMps": 439.6
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 309.9,
+            "horizontalPenetrationMm": 165.9,
+            "impactAngleDeg": 32.4,
+            "flightTimeSec": 50.42,
+            "velocityMps": 390
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            40
+          ]
+        },
+        "side": {
+          "values": [
+            350
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            400
+          ],
+          "inclinationDeg": {
+            "min": 2,
+            "max": 21.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 1,
+            "max": 8.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            40
+          ],
+          "bow": [
+            40
+          ],
+          "stern": [
+            40
+          ]
+        }
+      }
+    },
+    "PHSB016_Grote_Geus": {
+      "name": "PHSB016_Grote_Geus",
+      "aliases": [
+        "PHSB016_Grote_Geus",
+        "PHSB016",
+        "4278138640"
+      ],
+      "mainGunCaliberMm": 283,
+      "mainGunHePenMm": 47,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PHPA053_283MM_AP_1945",
+        "caliberMm": 283,
+        "caliberM": 0.283,
+        "massKg": 330,
+        "muzzleVelocityMps": 890,
+        "krupp": 2312,
+        "airDrag": 0.2827,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 47,
+        "detonatorSec": 0.01,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 573.5,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 890
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 490.6,
+            "horizontalPenetrationMm": 18,
+            "impactAngleDeg": 2.1,
+            "flightTimeSec": 5.94,
+            "velocityMps": 794.8
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 419.7,
+            "horizontalPenetrationMm": 36.1,
+            "impactAngleDeg": 4.9,
+            "flightTimeSec": 12.5,
+            "velocityMps": 709.9
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 359.1,
+            "horizontalPenetrationMm": 54.1,
+            "impactAngleDeg": 8.7,
+            "flightTimeSec": 19.69,
+            "velocityMps": 634
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 307.2,
+            "horizontalPenetrationMm": 71.1,
+            "impactAngleDeg": 13.4,
+            "flightTimeSec": 27.47,
+            "velocityMps": 566.2
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 262.8,
+            "horizontalPenetrationMm": 86.2,
+            "impactAngleDeg": 19.2,
+            "flightTimeSec": 35.83,
+            "velocityMps": 505.6
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 224.8,
+            "horizontalPenetrationMm": 98.2,
+            "impactAngleDeg": 25.9,
+            "flightTimeSec": 44.72,
+            "velocityMps": 451.6
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            26
+          ],
+          "stern": [
+            26
+          ]
+        },
+        "deck": {
+          "values": [
+            30
+          ]
+        },
+        "side": {
+          "values": [
+            40
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            163
+          ],
+          "inclinationDeg": {
+            "min": 14.5,
+            "max": 19,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 1.5,
+            "max": 7,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            30,
+            60
+          ],
+          "bow": [
+            30
+          ],
+          "stern": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "PHSB017_Graaf_van_Egmont": {
+      "name": "PHSB017_Graaf_van_Egmont",
+      "aliases": [
+        "PHSB017_Graaf_van_Egmont",
+        "PHSB017",
+        "4277090064"
+      ],
+      "mainGunCaliberMm": 380,
+      "mainGunHePenMm": 64,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PHPA056_380MM_AP_L_4_4_B",
+        "caliberMm": 380,
+        "caliberM": 0.38,
+        "massKg": 800,
+        "muzzleVelocityMps": 820,
+        "krupp": 2450,
+        "airDrag": 0.2763,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 63,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 729.4,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 820
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 626.3,
+            "horizontalPenetrationMm": 26.9,
+            "impactAngleDeg": 2.5,
+            "flightTimeSec": 6.43,
+            "velocityMps": 734.2
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 537.7,
+            "horizontalPenetrationMm": 54,
+            "impactAngleDeg": 5.8,
+            "flightTimeSec": 13.54,
+            "velocityMps": 657.4
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 461.6,
+            "horizontalPenetrationMm": 80.6,
+            "impactAngleDeg": 10.1,
+            "flightTimeSec": 21.3,
+            "velocityMps": 588.6
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 396.3,
+            "horizontalPenetrationMm": 105.5,
+            "impactAngleDeg": 15.4,
+            "flightTimeSec": 29.7,
+            "velocityMps": 527
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 340.3,
+            "horizontalPenetrationMm": 127,
+            "impactAngleDeg": 21.9,
+            "flightTimeSec": 38.7,
+            "velocityMps": 471.9
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 292.1,
+            "horizontalPenetrationMm": 142.8,
+            "impactAngleDeg": 29.3,
+            "flightTimeSec": 48.29,
+            "velocityMps": 422.5
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            26
+          ],
+          "stern": [
+            26
+          ]
+        },
+        "deck": {
+          "values": [
+            30
+          ]
+        },
+        "side": {
+          "values": [
+            40
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            163
+          ],
+          "inclinationDeg": {
+            "min": 14.5,
+            "max": 19,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 1.5,
+            "max": 7,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            30,
+            60
+          ],
+          "bow": [
+            30
+          ],
+          "stern": [
+            30,
+            60
+          ]
+        }
+      }
+    },
+    "PHSB018_Prins_Maurits": {
+      "name": "PHSB018_Prins_Maurits",
+      "aliases": [
+        "PHSB018_Prins_Maurits",
+        "PHSB018",
+        "4276041488"
+      ],
+      "mainGunCaliberMm": 380,
+      "mainGunHePenMm": 64,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PHPA059_380MM_AP_L_4_4_B",
+        "caliberMm": 380,
+        "caliberM": 0.38,
+        "massKg": 800,
+        "muzzleVelocityMps": 820,
+        "krupp": 2450,
+        "airDrag": 0.2763,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 63,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 729.4,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 820
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 626.3,
+            "horizontalPenetrationMm": 26.9,
+            "impactAngleDeg": 2.5,
+            "flightTimeSec": 6.43,
+            "velocityMps": 734.2
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 537.7,
+            "horizontalPenetrationMm": 54,
+            "impactAngleDeg": 5.8,
+            "flightTimeSec": 13.54,
+            "velocityMps": 657.4
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 461.6,
+            "horizontalPenetrationMm": 80.6,
+            "impactAngleDeg": 10.1,
+            "flightTimeSec": 21.3,
+            "velocityMps": 588.6
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 396.3,
+            "horizontalPenetrationMm": 105.5,
+            "impactAngleDeg": 15.4,
+            "flightTimeSec": 29.7,
+            "velocityMps": 527
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 340.3,
+            "horizontalPenetrationMm": 127,
+            "impactAngleDeg": 21.9,
+            "flightTimeSec": 38.7,
+            "velocityMps": 471.9
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 292.1,
+            "horizontalPenetrationMm": 142.8,
+            "impactAngleDeg": 29.3,
+            "flightTimeSec": 48.29,
+            "velocityMps": 422.5
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            40
+          ]
+        },
+        "side": {
+          "values": [
+            230
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            300
+          ],
+          "inclinationDeg": {
+            "min": 1,
+            "max": 14,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0,
+            "max": 8.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            35
+          ],
+          "bow": [
+            35
+          ],
+          "stern": [
+            35
+          ]
+        }
+      }
+    },
+    "PHSB019_Eenhoorn": {
+      "name": "PHSB019_Eenhoorn",
+      "aliases": [
+        "PHSB019_Eenhoorn",
+        "PHSB019",
+        "4274992912"
+      ],
+      "mainGunCaliberMm": 406,
+      "mainGunHePenMm": 68,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PHPA917_406MM_AP_EENHOORN",
+        "caliberMm": 406,
+        "caliberM": 0.406,
+        "massKg": 1030,
+        "muzzleVelocityMps": 810,
+        "krupp": 2527,
+        "airDrag": 0.2994,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 68,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 820.4,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 810
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 695.5,
+            "horizontalPenetrationMm": 31,
+            "impactAngleDeg": 2.6,
+            "flightTimeSec": 6.54,
+            "velocityMps": 718.6
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 589.5,
+            "horizontalPenetrationMm": 62.3,
+            "impactAngleDeg": 6.1,
+            "flightTimeSec": 13.82,
+            "velocityMps": 637.5
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 499.7,
+            "horizontalPenetrationMm": 92.9,
+            "impactAngleDeg": 10.7,
+            "flightTimeSec": 21.81,
+            "velocityMps": 565.5
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 423.6,
+            "horizontalPenetrationMm": 121,
+            "impactAngleDeg": 16.6,
+            "flightTimeSec": 30.49,
+            "velocityMps": 501.7
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 359.1,
+            "horizontalPenetrationMm": 144.3,
+            "impactAngleDeg": 23.7,
+            "flightTimeSec": 39.84,
+            "velocityMps": 445.1
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 304.4,
+            "horizontalPenetrationMm": 160.1,
+            "impactAngleDeg": 31.7,
+            "flightTimeSec": 49.8,
+            "velocityMps": 394.8
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            40
+          ]
+        },
+        "side": {
+          "values": [
+            270
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            360
+          ],
+          "inclinationDeg": {
+            "min": 0.5,
+            "max": 14.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0,
+            "max": 8.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            40
+          ],
+          "bow": [
+            40
+          ],
+          "stern": [
+            40
+          ]
+        }
+      }
+    },
     "PHSB710_Willem_de_Eerste": {
       "name": "PHSB710_Willem_de_Eerste",
       "aliases": [
@@ -63873,14 +65599,14 @@
             19
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 37.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 2,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -66475,17 +68201,13 @@
         },
         "deck": {
           "values": [
-            32
+            50
           ]
         },
         "side": {
           "values": [
             32,
-            50,
-            100,
-            120,
-            150,
-            200
+            50
           ]
         },
         "mainBelt": {
@@ -66493,14 +68215,14 @@
             457
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 17,
+            "max": 20,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 6.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -70044,13 +71766,13 @@
         },
         "deck": {
           "values": [
-            30
+            27
           ]
         },
         "side": {
           "values": [
-            30,
-            40
+            27,
+            30
           ]
         },
         "mainBelt": {
@@ -70058,21 +71780,31 @@
             150
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1,
+            "max": 15,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1,
+            "max": 6,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
-          "present": false,
-          "values": [],
-          "bow": [],
-          "stern": []
+          "present": true,
+          "values": [
+            50,
+            100,
+            120
+          ],
+          "bow": [
+            50
+          ],
+          "stern": [
+            50,
+            100,
+            120
+          ]
         }
       }
     },
@@ -72279,6 +74011,68 @@
           "values": [],
           "bow": [],
           "stern": []
+        }
+      }
+    },
+    "PJSA718_Akagi": {
+      "name": "PJSA718_Akagi",
+      "aliases": [
+        "PJSA718_Akagi",
+        "PJSA718",
+        "3542070992"
+      ],
+      "mainGunCaliberMm": null,
+      "mainGunHePenMm": null,
+      "mainGunSapPenMm": null,
+      "mainGunAp": null,
+      "armor": {
+        "bowStern": {
+          "bow": [
+            19,
+            79
+          ],
+          "stern": [
+            19,
+            35,
+            79
+          ]
+        },
+        "deck": {
+          "values": [
+            25
+          ]
+        },
+        "side": {
+          "values": [
+            25
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            152
+          ],
+          "inclinationDeg": {
+            "min": 13,
+            "max": 22.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 7,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            76
+          ],
+          "bow": [
+            76
+          ],
+          "stern": [
+            76
+          ]
         }
       }
     },
@@ -77146,8 +78940,7 @@
       "armor": {
         "bowStern": {
           "bow": [
-            25,
-            63
+            25
           ],
           "stern": [
             25
@@ -77160,7 +78953,7 @@
         },
         "side": {
           "values": [
-            292
+            32
           ]
         },
         "mainBelt": {
@@ -77168,21 +78961,25 @@
             292
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 6,
+            "max": 13,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1,
+            "max": 8.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
-          "present": false,
-          "values": [],
+          "present": true,
+          "values": [
+            229
+          ],
           "bow": [],
-          "stern": []
+          "stern": [
+            229
+          ]
         }
       }
     },
@@ -77740,6 +79537,135 @@
           "values": [],
           "bow": [],
           "stern": []
+        }
+      }
+    },
+    "PJSB910_Gold_Togasa": {
+      "name": "PJSB910_Gold_Togasa",
+      "aliases": [
+        "PJSB910_Gold_Togasa",
+        "PJSB910",
+        "3340711632"
+      ],
+      "mainGunCaliberMm": 310,
+      "mainGunHePenMm": 52,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PJPA185_310MM_AP_TOGASA",
+        "caliberMm": 310,
+        "caliberM": 0.31,
+        "massKg": 448.8,
+        "muzzleVelocityMps": 836,
+        "krupp": 2365,
+        "airDrag": 0.244,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 52,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 603.4,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 836
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 527.4,
+            "horizontalPenetrationMm": 21.4,
+            "impactAngleDeg": 2.3,
+            "flightTimeSec": 6.27,
+            "velocityMps": 758.3
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 460.9,
+            "horizontalPenetrationMm": 42.9,
+            "impactAngleDeg": 5.3,
+            "flightTimeSec": 13.13,
+            "velocityMps": 687.8
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 402.9,
+            "horizontalPenetrationMm": 64.2,
+            "impactAngleDeg": 9.2,
+            "flightTimeSec": 20.55,
+            "velocityMps": 623.8
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 352.1,
+            "horizontalPenetrationMm": 84.5,
+            "impactAngleDeg": 13.9,
+            "flightTimeSec": 28.53,
+            "velocityMps": 565.8
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 307.7,
+            "horizontalPenetrationMm": 102.7,
+            "impactAngleDeg": 19.5,
+            "flightTimeSec": 37.06,
+            "velocityMps": 513.2
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 268.9,
+            "horizontalPenetrationMm": 117.5,
+            "impactAngleDeg": 25.9,
+            "flightTimeSec": 46.1,
+            "velocityMps": 465.5
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            25
+          ],
+          "stern": [
+            25
+          ]
+        },
+        "deck": {
+          "values": [
+            32
+          ]
+        },
+        "side": {
+          "values": [
+            32
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            292
+          ],
+          "inclinationDeg": {
+            "min": 6,
+            "max": 13,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 1,
+            "max": 8.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            229
+          ],
+          "bow": [],
+          "stern": [
+            229
+          ]
         }
       }
     },
@@ -79589,14 +81515,12 @@
         },
         "deck": {
           "values": [
-            30
+            40
           ]
         },
         "side": {
           "values": [
-            30,
-            70,
-            150
+            30
           ]
         },
         "mainBelt": {
@@ -79604,14 +81528,14 @@
             150
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 16.5,
+            "max": 17,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 6.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -83942,6 +85866,131 @@
           "headingAngleDeg": {
             "min": 2,
             "max": 7,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PJSC769_Ota": {
+      "name": "PJSC769_Ota",
+      "aliases": [
+        "PJSC769_Ota",
+        "PJSC769",
+        "3488528080"
+      ],
+      "mainGunCaliberMm": 100,
+      "mainGunHePenMm": 30,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PJPA189_100MM_AP_1944_OTA",
+        "caliberMm": 100,
+        "caliberM": 0.1,
+        "massKg": 13,
+        "muzzleVelocityMps": 1000,
+        "krupp": 2154,
+        "airDrag": 0.3137,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 10,
+        "hasCap": true,
+        "detonatorThresholdMm": 17,
+        "detonatorSec": 0.01,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 205.1,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 1000
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 172.4,
+            "horizontalPenetrationMm": 5.1,
+            "impactAngleDeg": 1.7,
+            "flightTimeSec": 5.31,
+            "velocityMps": 882.1
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 145,
+            "horizontalPenetrationMm": 10.3,
+            "impactAngleDeg": 4.1,
+            "flightTimeSec": 11.25,
+            "velocityMps": 778.1
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 122,
+            "horizontalPenetrationMm": 15.4,
+            "impactAngleDeg": 7.2,
+            "flightTimeSec": 17.79,
+            "velocityMps": 686.3
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 102.6,
+            "horizontalPenetrationMm": 20.3,
+            "impactAngleDeg": 11.4,
+            "flightTimeSec": 24.92,
+            "velocityMps": 605.4
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 86.3,
+            "horizontalPenetrationMm": 24.7,
+            "impactAngleDeg": 16.7,
+            "flightTimeSec": 32.59,
+            "velocityMps": 534
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 72.6,
+            "horizontalPenetrationMm": 28.4,
+            "impactAngleDeg": 23,
+            "flightTimeSec": 40.79,
+            "velocityMps": 471
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            16
+          ],
+          "stern": [
+            16
+          ]
+        },
+        "deck": {
+          "values": [
+            25
+          ]
+        },
+        "side": {
+          "values": [
+            16
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            76
+          ],
+          "inclinationDeg": {
+            "min": 0,
+            "max": 4.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 2,
             "estimated": false
           }
         },
@@ -89282,13 +91331,13 @@
           ],
           "inclinationDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 37.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 3,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -93903,6 +95952,143 @@
         }
       }
     },
+    "PRSB720_Rodina": {
+      "name": "PRSB720_Rodina",
+      "aliases": [
+        "PRSB720_Rodina",
+        "PRSB720",
+        "3539940816"
+      ],
+      "mainGunCaliberMm": 406,
+      "mainGunHePenMm": 68,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PRPA913_406MM_AP_1953_RODINA",
+        "caliberMm": 406,
+        "caliberM": 0.406,
+        "massKg": 1108,
+        "muzzleVelocityMps": 830,
+        "krupp": 2340,
+        "airDrag": 0.202,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 68,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 826.3,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 830
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 739.1,
+            "horizontalPenetrationMm": 29.6,
+            "impactAngleDeg": 2.3,
+            "flightTimeSec": 6.27,
+            "velocityMps": 765.6
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 661.2,
+            "horizontalPenetrationMm": 59.5,
+            "impactAngleDeg": 5.2,
+            "flightTimeSec": 13.02,
+            "velocityMps": 706.1
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 591.4,
+            "horizontalPenetrationMm": 89.1,
+            "impactAngleDeg": 8.7,
+            "flightTimeSec": 20.25,
+            "velocityMps": 651.3
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 529,
+            "horizontalPenetrationMm": 117.7,
+            "impactAngleDeg": 12.9,
+            "flightTimeSec": 27.96,
+            "velocityMps": 600.8
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 473.2,
+            "horizontalPenetrationMm": 144.1,
+            "impactAngleDeg": 17.7,
+            "flightTimeSec": 36.12,
+            "velocityMps": 554.1
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 423.3,
+            "horizontalPenetrationMm": 166.9,
+            "impactAngleDeg": 23.2,
+            "flightTimeSec": 44.74,
+            "velocityMps": 511.1
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32,
+            80
+          ]
+        },
+        "deck": {
+          "values": [
+            50
+          ]
+        },
+        "side": {
+          "values": [
+            50,
+            380
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            380
+          ],
+          "inclinationDeg": {
+            "min": 7.5,
+            "max": 19,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 1,
+            "max": 6.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            180,
+            220,
+            380
+          ],
+          "bow": [
+            220,
+            380
+          ],
+          "stern": [
+            180,
+            380
+          ]
+        }
+      }
+    },
     "PRSB729_Respublika": {
       "name": "PRSB729_Respublika",
       "aliases": [
@@ -94003,8 +96189,7 @@
         "side": {
           "values": [
             40,
-            100,
-            180
+            330
           ]
         },
         "mainBelt": {
@@ -94012,14 +96197,14 @@
             330
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 13,
+            "max": 15.5,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 10.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -94130,29 +96315,41 @@
         },
         "side": {
           "values": [
-            60
+            60,
+            375
           ]
         },
         "mainBelt": {
           "values": [
-            420
+            375
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 5,
+            "max": 14,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 3,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
-          "present": false,
-          "values": [],
-          "bow": [],
-          "stern": []
+          "present": true,
+          "values": [
+            180,
+            220,
+            375,
+            420
+          ],
+          "bow": [
+            220,
+            420
+          ],
+          "stern": [
+            180,
+            375
+          ]
         }
       }
     },
@@ -94553,6 +96750,143 @@
           ],
           "stern": [
             125
+          ]
+        }
+      }
+    },
+    "PRSB910_Gold_Rodina": {
+      "name": "PRSB910_Gold_Rodina",
+      "aliases": [
+        "PRSB910_Gold_Rodina",
+        "PRSB910",
+        "3340711376"
+      ],
+      "mainGunCaliberMm": 406,
+      "mainGunHePenMm": 68,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PRPA913_406MM_AP_1953_RODINA",
+        "caliberMm": 406,
+        "caliberM": 0.406,
+        "massKg": 1108,
+        "muzzleVelocityMps": 830,
+        "krupp": 2340,
+        "airDrag": 0.202,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 68,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 826.3,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 830
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 739.1,
+            "horizontalPenetrationMm": 29.6,
+            "impactAngleDeg": 2.3,
+            "flightTimeSec": 6.27,
+            "velocityMps": 765.6
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 661.2,
+            "horizontalPenetrationMm": 59.5,
+            "impactAngleDeg": 5.2,
+            "flightTimeSec": 13.02,
+            "velocityMps": 706.1
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 591.4,
+            "horizontalPenetrationMm": 89.1,
+            "impactAngleDeg": 8.7,
+            "flightTimeSec": 20.25,
+            "velocityMps": 651.3
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 529,
+            "horizontalPenetrationMm": 117.7,
+            "impactAngleDeg": 12.9,
+            "flightTimeSec": 27.96,
+            "velocityMps": 600.8
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 473.2,
+            "horizontalPenetrationMm": 144.1,
+            "impactAngleDeg": 17.7,
+            "flightTimeSec": 36.12,
+            "velocityMps": 554.1
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 423.3,
+            "horizontalPenetrationMm": 166.9,
+            "impactAngleDeg": 23.2,
+            "flightTimeSec": 44.74,
+            "velocityMps": 511.1
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32,
+            80
+          ]
+        },
+        "deck": {
+          "values": [
+            50
+          ]
+        },
+        "side": {
+          "values": [
+            50,
+            380
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            380
+          ],
+          "inclinationDeg": {
+            "min": 7.5,
+            "max": 19,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 1,
+            "max": 6.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            180,
+            220,
+            380
+          ],
+          "bow": [
+            220,
+            380
+          ],
+          "stern": [
+            180,
+            380
           ]
         }
       }
@@ -102781,12 +105115,12 @@
           ],
           "inclinationDeg": {
             "min": 4.5,
-            "max": 38.5,
+            "max": 33,
             "estimated": false
           },
           "headingAngleDeg": {
             "min": 0.5,
-            "max": 3.5,
+            "max": 5,
             "estimated": false
           }
         },
@@ -103649,7 +105983,6 @@
         },
         "side": {
           "values": [
-            19,
             25
           ]
         },
@@ -103658,14 +105991,14 @@
             25
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 4.5,
+            "max": 13,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -104696,14 +107029,7 @@
         },
         "side": {
           "values": [
-            32,
-            51,
-            76,
-            102,
-            127,
-            152,
-            229,
-            305
+            32
           ]
         },
         "mainBelt": {
@@ -104711,14 +107037,14 @@
             102
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 18.5,
+            "max": 18.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 6.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -104729,12 +107055,278 @@
         }
       }
     },
+    "PSSB710_Glorioso": {
+      "name": "PSSB710_Glorioso",
+      "aliases": [
+        "PSSB710_Glorioso",
+        "PSSB710",
+        "3550426544"
+      ],
+      "mainGunCaliberMm": 406,
+      "mainGunHePenMm": 68,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PSPA050_406MM_AP_GLORIOSO",
+        "caliberMm": 406,
+        "caliberM": 0.406,
+        "massKg": 1071,
+        "muzzleVelocityMps": 836,
+        "krupp": 2400,
+        "airDrag": 0.248,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 68,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 836.2,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 836
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 729.2,
+            "horizontalPenetrationMm": 29.6,
+            "impactAngleDeg": 2.3,
+            "flightTimeSec": 6.28,
+            "velocityMps": 757
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 635.9,
+            "horizontalPenetrationMm": 59.5,
+            "impactAngleDeg": 5.4,
+            "flightTimeSec": 13.14,
+            "velocityMps": 685.6
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 554.5,
+            "horizontalPenetrationMm": 89,
+            "impactAngleDeg": 9.2,
+            "flightTimeSec": 20.59,
+            "velocityMps": 620.8
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 483.6,
+            "horizontalPenetrationMm": 117.1,
+            "impactAngleDeg": 14,
+            "flightTimeSec": 28.61,
+            "velocityMps": 562.2
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 421.7,
+            "horizontalPenetrationMm": 142.1,
+            "impactAngleDeg": 19.7,
+            "flightTimeSec": 37.17,
+            "velocityMps": 509.1
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 367.8,
+            "horizontalPenetrationMm": 162.4,
+            "impactAngleDeg": 26.2,
+            "flightTimeSec": 46.26,
+            "velocityMps": 461
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            55
+          ]
+        },
+        "side": {
+          "values": [
+            70
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            350
+          ],
+          "inclinationDeg": {
+            "min": 3.5,
+            "max": 5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 8.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            60,
+            80,
+            200
+          ],
+          "bow": [
+            60,
+            80
+          ],
+          "stern": [
+            80,
+            200
+          ]
+        }
+      }
+    },
     "PSSB719_Victoria": {
       "name": "PSSB719_Victoria",
       "aliases": [
         "PSSB719_Victoria",
         "PSSB719",
         "3540989360"
+      ],
+      "mainGunCaliberMm": 381,
+      "mainGunHePenMm": 64,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PSPA028_381MM_50_AP_VICTORIA",
+        "caliberMm": 381,
+        "caliberM": 0.381,
+        "massKg": 884.8,
+        "muzzleVelocityMps": 850,
+        "krupp": 2634,
+        "airDrag": 0.2954,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 64,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 880.9,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 850
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 748.4,
+            "horizontalPenetrationMm": 30.2,
+            "impactAngleDeg": 2.3,
+            "flightTimeSec": 6.23,
+            "velocityMps": 755.3
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 635.8,
+            "horizontalPenetrationMm": 60.8,
+            "impactAngleDeg": 5.5,
+            "flightTimeSec": 13.15,
+            "velocityMps": 671.1
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 540.1,
+            "horizontalPenetrationMm": 90.8,
+            "impactAngleDeg": 9.7,
+            "flightTimeSec": 20.74,
+            "velocityMps": 596.3
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 458.9,
+            "horizontalPenetrationMm": 118.9,
+            "impactAngleDeg": 15,
+            "flightTimeSec": 28.99,
+            "velocityMps": 529.9
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 389.8,
+            "horizontalPenetrationMm": 143,
+            "impactAngleDeg": 21.5,
+            "flightTimeSec": 37.86,
+            "velocityMps": 470.8
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 331.2,
+            "horizontalPenetrationMm": 160.6,
+            "impactAngleDeg": 29,
+            "flightTimeSec": 47.31,
+            "velocityMps": 418.3
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32,
+            70
+          ],
+          "stern": [
+            13,
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            45
+          ]
+        },
+        "side": {
+          "values": [
+            70
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            375
+          ],
+          "inclinationDeg": {
+            "min": 9.5,
+            "max": 11,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 9.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            130
+          ],
+          "bow": [
+            130
+          ],
+          "stern": []
+        }
+      }
+    },
+    "PSSB919_Black_Victoria": {
+      "name": "PSSB919_Black_Victoria",
+      "aliases": [
+        "PSSB919_Black_Victoria",
+        "PSSB919",
+        "3331274160"
       ],
       "mainGunCaliberMm": 381,
       "mainGunHePenMm": 64,
@@ -106428,10 +109020,10 @@
         "shellName": "PSPA043_305MM_AP_ARAGON_MK6",
         "caliberMm": 305,
         "caliberM": 0.305,
-        "massKg": 386,
+        "massKg": 425,
         "muzzleVelocityMps": 894,
-        "krupp": 2530,
-        "airDrag": 0.3,
+        "krupp": 2370,
+        "airDrag": 0.33,
         "ricochetAtDeg": 45,
         "alwaysRicochetAtDeg": 60,
         "normalizationDeg": 6,
@@ -106441,7 +109033,7 @@
         "table": [
           {
             "rangeKm": 0,
-            "verticalPenetrationMm": 649.4,
+            "verticalPenetrationMm": 650.1,
             "horizontalPenetrationMm": 0,
             "impactAngleDeg": 0,
             "flightTimeSec": 0,
@@ -106449,51 +109041,51 @@
           },
           {
             "rangeKm": 5,
-            "verticalPenetrationMm": 550.3,
+            "verticalPenetrationMm": 541.8,
             "horizontalPenetrationMm": 20.2,
             "impactAngleDeg": 2.1,
-            "flightTimeSec": 5.93,
-            "velocityMps": 792.9
+            "flightTimeSec": 5.96,
+            "velocityMps": 783.4
           },
           {
             "rangeKm": 10,
-            "verticalPenetrationMm": 466.3,
+            "verticalPenetrationMm": 451.6,
             "horizontalPenetrationMm": 40.6,
-            "impactAngleDeg": 5,
-            "flightTimeSec": 12.52,
-            "velocityMps": 703.2
+            "impactAngleDeg": 5.2,
+            "flightTimeSec": 12.65,
+            "velocityMps": 686.6
           },
           {
             "rangeKm": 15,
-            "verticalPenetrationMm": 395.1,
+            "verticalPenetrationMm": 376.4,
             "horizontalPenetrationMm": 60.7,
-            "impactAngleDeg": 8.8,
-            "flightTimeSec": 19.77,
-            "velocityMps": 623.7
+            "impactAngleDeg": 9.3,
+            "flightTimeSec": 20.06,
+            "velocityMps": 601.7
           },
           {
             "rangeKm": 20,
-            "verticalPenetrationMm": 334.8,
-            "horizontalPenetrationMm": 79.7,
-            "impactAngleDeg": 13.8,
-            "flightTimeSec": 27.64,
-            "velocityMps": 553.2
+            "verticalPenetrationMm": 313.7,
+            "horizontalPenetrationMm": 79.4,
+            "impactAngleDeg": 14.7,
+            "flightTimeSec": 28.14,
+            "velocityMps": 527.3
           },
           {
             "rangeKm": 25,
-            "verticalPenetrationMm": 283.7,
-            "horizontalPenetrationMm": 96.3,
-            "impactAngleDeg": 19.8,
-            "flightTimeSec": 36.11,
-            "velocityMps": 490.6
+            "verticalPenetrationMm": 261.5,
+            "horizontalPenetrationMm": 95.3,
+            "impactAngleDeg": 21.4,
+            "flightTimeSec": 36.87,
+            "velocityMps": 462.1
           },
           {
             "rangeKm": 30,
-            "verticalPenetrationMm": 240.4,
-            "horizontalPenetrationMm": 109,
-            "impactAngleDeg": 27,
-            "flightTimeSec": 45.14,
-            "velocityMps": 435.2
+            "verticalPenetrationMm": 217.9,
+            "horizontalPenetrationMm": 106.4,
+            "impactAngleDeg": 29.2,
+            "flightTimeSec": 46.19,
+            "velocityMps": 404.9
           }
         ]
       },
@@ -106514,9 +109106,7 @@
         "side": {
           "values": [
             27,
-            30,
-            40,
-            110
+            40
           ]
         },
         "mainBelt": {
@@ -106524,21 +109114,27 @@
             110
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 15,
+            "max": 15,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 7,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
-          "present": false,
-          "values": [],
-          "bow": [],
-          "stern": []
+          "present": true,
+          "values": [
+            50
+          ],
+          "bow": [
+            50
+          ],
+          "stern": [
+            50
+          ]
         }
       }
     },
@@ -106656,6 +109252,59 @@
           "headingAngleDeg": {
             "min": 0,
             "max": 3.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PSSD719_Halcon": {
+      "name": "PSSD719_Halcon",
+      "aliases": [
+        "PSSD719_Halcon",
+        "PSSD719",
+        "3540923824"
+      ],
+      "mainGunCaliberMm": 120,
+      "mainGunHePenMm": 20,
+      "mainGunSapPenMm": null,
+      "mainGunAp": null,
+      "armor": {
+        "bowStern": {
+          "bow": [
+            19
+          ],
+          "stern": [
+            19
+          ]
+        },
+        "deck": {
+          "values": [
+            19
+          ]
+        },
+        "side": {
+          "values": [
+            19
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            19
+          ],
+          "inclinationDeg": {
+            "min": 2,
+            "max": 27.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0,
+            "max": 5.5,
             "estimated": false
           }
         },
@@ -109672,14 +112321,14 @@
             19
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1.5,
+            "max": 26.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 2,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -110526,6 +113175,131 @@
             32,
             273
           ],
+          "stern": []
+        }
+      }
+    },
+    "PVSB718_Marechal_Deodoro": {
+      "name": "PVSB718_Marechal_Deodoro",
+      "aliases": [
+        "PVSB718_Marechal_Deodoro",
+        "PVSB718",
+        "3542037840"
+      ],
+      "mainGunCaliberMm": 380,
+      "mainGunHePenMm": 63,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PVPA113_380MM_AP_MARECHAL_DEODORO",
+        "caliberMm": 380,
+        "caliberM": 0.38,
+        "massKg": 885,
+        "muzzleVelocityMps": 830,
+        "krupp": 2347,
+        "airDrag": 0.2791,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 63,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 761.8,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 830
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 653.1,
+            "horizontalPenetrationMm": 27.4,
+            "impactAngleDeg": 2.4,
+            "flightTimeSec": 6.36,
+            "velocityMps": 742.3
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 559.8,
+            "horizontalPenetrationMm": 55.1,
+            "impactAngleDeg": 5.6,
+            "flightTimeSec": 13.39,
+            "velocityMps": 663.9
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 479.9,
+            "horizontalPenetrationMm": 82.3,
+            "impactAngleDeg": 9.9,
+            "flightTimeSec": 21.07,
+            "velocityMps": 593.8
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 411.4,
+            "horizontalPenetrationMm": 107.7,
+            "impactAngleDeg": 15.2,
+            "flightTimeSec": 29.39,
+            "velocityMps": 531.1
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 352.6,
+            "horizontalPenetrationMm": 129.7,
+            "impactAngleDeg": 21.6,
+            "flightTimeSec": 38.32,
+            "velocityMps": 475
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 302.3,
+            "horizontalPenetrationMm": 146.1,
+            "impactAngleDeg": 28.9,
+            "flightTimeSec": 47.82,
+            "velocityMps": 424.8
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            32
+          ]
+        },
+        "side": {
+          "values": [
+            32
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            350
+          ],
+          "inclinationDeg": {
+            "min": 18.5,
+            "max": 19,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 8,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
           "stern": []
         }
       }
@@ -112778,8 +115552,7 @@
             25
           ],
           "stern": [
-            25,
-            31
+            25
           ]
         },
         "deck": {
@@ -112797,14 +115570,14 @@
             88
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1.5,
+            "max": 29.5,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 4,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -112923,13 +115696,13 @@
           ],
           "inclinationDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 22,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 3,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -113040,7 +115813,6 @@
         },
         "side": {
           "values": [
-            11,
             12
           ]
         },
@@ -113049,14 +115821,14 @@
             12
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1,
+            "max": 9.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 3,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -113174,14 +115946,14 @@
             10
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 42.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 2.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -113299,14 +116071,14 @@
             10
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1,
+            "max": 6.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 2,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -113425,14 +116197,14 @@
             16
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1.5,
+            "max": 32,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 4.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -113551,13 +116323,13 @@
           ],
           "inclinationDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 40,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 2.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -113657,8 +116429,7 @@
             19
           ],
           "stern": [
-            19,
-            20
+            19
           ]
         },
         "deck": {
@@ -113676,14 +116447,14 @@
             19
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 34,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 4,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -113801,14 +116572,14 @@
             19
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1,
+            "max": 42.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 3,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -114900,12 +117671,12 @@
       "mainGunHePenMm": 64,
       "mainGunSapPenMm": null,
       "mainGunAp": {
-        "shellName": "PWPA061_381MM_47_AP_BOFORS",
+        "shellName": "PWPA066_381MM_47_AP_BOFORS_MOD1",
         "caliberMm": 381,
         "caliberM": 0.381,
-        "massKg": 985,
+        "massKg": 1116,
         "muzzleVelocityMps": 750,
-        "krupp": 2454,
+        "krupp": 2203,
         "airDrag": 0.298,
         "ricochetAtDeg": 45,
         "alwaysRicochetAtDeg": 60,
@@ -114916,7 +117687,7 @@
         "table": [
           {
             "rangeKm": 0,
-            "verticalPenetrationMm": 743.6,
+            "verticalPenetrationMm": 727.6,
             "horizontalPenetrationMm": 0,
             "impactAngleDeg": 0,
             "flightTimeSec": 0,
@@ -114924,48 +117695,48 @@
           },
           {
             "rangeKm": 5,
-            "verticalPenetrationMm": 630.8,
-            "horizontalPenetrationMm": 32.8,
+            "verticalPenetrationMm": 617.2,
+            "horizontalPenetrationMm": 32.1,
             "impactAngleDeg": 3,
             "flightTimeSec": 7.06,
             "velocityMps": 665.7
           },
           {
             "rangeKm": 10,
-            "verticalPenetrationMm": 535.1,
-            "horizontalPenetrationMm": 65.7,
+            "verticalPenetrationMm": 523.6,
+            "horizontalPenetrationMm": 64.3,
             "impactAngleDeg": 7.1,
             "flightTimeSec": 14.92,
             "velocityMps": 590.9
           },
           {
             "rangeKm": 15,
-            "verticalPenetrationMm": 454,
-            "horizontalPenetrationMm": 97.6,
+            "verticalPenetrationMm": 444.2,
+            "horizontalPenetrationMm": 95.5,
             "impactAngleDeg": 12.4,
             "flightTimeSec": 23.54,
             "velocityMps": 524.5
           },
           {
             "rangeKm": 20,
-            "verticalPenetrationMm": 385.1,
-            "horizontalPenetrationMm": 126.1,
+            "verticalPenetrationMm": 376.8,
+            "horizontalPenetrationMm": 123.4,
             "impactAngleDeg": 19.1,
             "flightTimeSec": 32.91,
             "velocityMps": 465.6
           },
           {
             "rangeKm": 25,
-            "verticalPenetrationMm": 326.7,
-            "horizontalPenetrationMm": 148.4,
+            "verticalPenetrationMm": 319.7,
+            "horizontalPenetrationMm": 145.2,
             "impactAngleDeg": 27,
             "flightTimeSec": 42.98,
             "velocityMps": 413.3
           },
           {
             "rangeKm": 30,
-            "verticalPenetrationMm": 277.1,
-            "horizontalPenetrationMm": 161.7,
+            "verticalPenetrationMm": 271.2,
+            "horizontalPenetrationMm": 158.2,
             "impactAngleDeg": 35.7,
             "flightTimeSec": 53.72,
             "velocityMps": 366.8
@@ -115921,8 +118692,7 @@
             25
           ],
           "stern": [
-            25,
-            40
+            25
           ]
         },
         "deck": {
@@ -115940,14 +118710,276 @@
             140
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 2,
+            "max": 27,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 8.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PWSC014_Dragon": {
+      "name": "PWSC014_Dragon",
+      "aliases": [
+        "PWSC014_Dragon",
+        "PWSC014",
+        "4280202544"
+      ],
+      "mainGunCaliberMm": 152,
+      "mainGunHePenMm": 25,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PWPA180_152MM_AP_1943",
+        "caliberMm": 152,
+        "caliberM": 0.152,
+        "massKg": 42.42,
+        "muzzleVelocityMps": 853,
+        "krupp": 2045,
+        "airDrag": 0.325,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 8.5,
+        "hasCap": true,
+        "detonatorThresholdMm": 25,
+        "detonatorSec": 0.025,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 225.9,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 853
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 188.8,
+            "horizontalPenetrationMm": 7.7,
+            "impactAngleDeg": 2.3,
+            "flightTimeSec": 6.24,
+            "velocityMps": 749
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 157.8,
+            "horizontalPenetrationMm": 15.5,
+            "impactAngleDeg": 5.6,
+            "flightTimeSec": 13.24,
+            "velocityMps": 657.7
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 131.9,
+            "horizontalPenetrationMm": 23.1,
+            "impactAngleDeg": 10.1,
+            "flightTimeSec": 20.97,
+            "velocityMps": 577.5
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 110.2,
+            "horizontalPenetrationMm": 30.1,
+            "impactAngleDeg": 15.9,
+            "flightTimeSec": 29.41,
+            "velocityMps": 507.1
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 92.1,
+            "horizontalPenetrationMm": 36,
+            "impactAngleDeg": 23,
+            "flightTimeSec": 38.51,
+            "velocityMps": 445.3
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 77,
+            "horizontalPenetrationMm": 39.8,
+            "impactAngleDeg": 31.2,
+            "flightTimeSec": 48.23,
+            "velocityMps": 391
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            13
+          ],
+          "stern": [
+            13
+          ]
+        },
+        "deck": {
+          "values": [
+            16
+          ]
+        },
+        "side": {
+          "values": []
+        },
+        "mainBelt": {
+          "values": [
+            76
+          ],
+          "inclinationDeg": {
+            "min": 0,
+            "max": 4,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 4.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            38,
+            57,
+            76
+          ],
+          "bow": [
+            38,
+            57,
+            76
+          ],
+          "stern": [
+            38,
+            57,
+            76
+          ]
+        }
+      }
+    },
+    "PWSC015_Kralj_Petar_I": {
+      "name": "PWSC015_Kralj_Petar_I",
+      "aliases": [
+        "PWSC015_Kralj_Petar_I",
+        "PWSC015",
+        "4279153968"
+      ],
+      "mainGunCaliberMm": 152,
+      "mainGunHePenMm": 25,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PWPA177_152MM_AP_6CRH_MK4",
+        "caliberMm": 152,
+        "caliberM": 0.152,
+        "massKg": 50.8,
+        "muzzleVelocityMps": 841,
+        "krupp": 2609,
+        "airDrag": 0.3039,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 8.5,
+        "hasCap": true,
+        "detonatorThresholdMm": 25,
+        "detonatorSec": 0.025,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 320,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 841
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 270.6,
+            "horizontalPenetrationMm": 11.2,
+            "impactAngleDeg": 2.4,
+            "flightTimeSec": 6.31,
+            "velocityMps": 744.7
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 228.8,
+            "horizontalPenetrationMm": 22.6,
+            "impactAngleDeg": 5.7,
+            "flightTimeSec": 13.33,
+            "velocityMps": 659.5
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 193.5,
+            "horizontalPenetrationMm": 33.7,
+            "impactAngleDeg": 10,
+            "flightTimeSec": 21.05,
+            "velocityMps": 584
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 163.6,
+            "horizontalPenetrationMm": 44,
+            "impactAngleDeg": 15.6,
+            "flightTimeSec": 29.45,
+            "velocityMps": 517.2
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 138.3,
+            "horizontalPenetrationMm": 52.7,
+            "impactAngleDeg": 22.4,
+            "flightTimeSec": 38.49,
+            "velocityMps": 458
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 117,
+            "horizontalPenetrationMm": 58.8,
+            "impactAngleDeg": 30.2,
+            "flightTimeSec": 48.13,
+            "velocityMps": 405.5
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            13
+          ],
+          "stern": [
+            13,
+            25
+          ]
+        },
+        "deck": {
+          "values": [
+            13,
+            25
+          ]
+        },
+        "side": {
+          "values": [
+            70
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            70
+          ],
+          "inclinationDeg": {
+            "min": 0.5,
+            "max": 5.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 3.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -116069,14 +119101,14 @@
             70
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1.5,
+            "max": 22.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 6.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -116195,14 +119227,14 @@
             70
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 19.5,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1,
+            "max": 6.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -116321,13 +119353,13 @@
           ],
           "inclinationDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 6.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 7.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -116437,7 +119469,6 @@
         },
         "side": {
           "values": [
-            13,
             25,
             40
           ]
@@ -116447,14 +119478,14 @@
             120
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 2,
+            "max": 21.5,
+            "estimated": false
           },
           "headingAngleDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 0.5,
+            "max": 7,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -119771,6 +122802,133 @@
         }
       }
     },
+    "PWSD729_Viking": {
+      "name": "PWSD729_Viking",
+      "aliases": [
+        "PWSD729_Viking",
+        "PWSD729",
+        "3530437936"
+      ],
+      "mainGunCaliberMm": 152,
+      "mainGunHePenMm": 25,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PWPA086_152MM_AP_VIKING",
+        "caliberMm": 152,
+        "caliberM": 0.152,
+        "massKg": 45.4,
+        "muzzleVelocityMps": 900,
+        "krupp": 2200,
+        "airDrag": 0.275,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 8.5,
+        "hasCap": true,
+        "detonatorThresholdMm": 25,
+        "detonatorSec": 0.025,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 274.2,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 900
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 235.6,
+            "horizontalPenetrationMm": 8.4,
+            "impactAngleDeg": 2,
+            "flightTimeSec": 5.86,
+            "velocityMps": 806.3
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 202.4,
+            "horizontalPenetrationMm": 16.9,
+            "impactAngleDeg": 4.8,
+            "flightTimeSec": 12.33,
+            "velocityMps": 722.3
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 173.9,
+            "horizontalPenetrationMm": 25.3,
+            "impactAngleDeg": 8.4,
+            "flightTimeSec": 19.39,
+            "velocityMps": 647
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 149.4,
+            "horizontalPenetrationMm": 33.3,
+            "impactAngleDeg": 12.9,
+            "flightTimeSec": 27.03,
+            "velocityMps": 579.6
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 128.4,
+            "horizontalPenetrationMm": 40.5,
+            "impactAngleDeg": 18.4,
+            "flightTimeSec": 35.23,
+            "velocityMps": 519.3
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 110.3,
+            "horizontalPenetrationMm": 46.4,
+            "impactAngleDeg": 24.9,
+            "flightTimeSec": 43.95,
+            "velocityMps": 465.2
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            19,
+            25
+          ],
+          "stern": [
+            19,
+            25
+          ]
+        },
+        "deck": {
+          "values": [
+            25
+          ]
+        },
+        "side": {
+          "values": [
+            50
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            50
+          ],
+          "inclinationDeg": {
+            "min": 0,
+            "max": 6,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0,
+            "max": 1,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
     "PWSD907_Pirate_Grom": {
       "name": "PWSD907_Pirate_Grom",
       "aliases": [
@@ -122315,6 +125473,246 @@
             "min": 0,
             "max": 0,
             "estimated": true
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PXSB020_Incomparable": {
+      "name": "PXSB020_Incomparable",
+      "aliases": [
+        "PXSB020_Incomparable",
+        "PXSB020",
+        "4273943824"
+      ],
+      "mainGunCaliberMm": 508,
+      "mainGunHePenMm": null,
+      "mainGunSapPenMm": null,
+      "mainGunAp": null,
+      "armor": {
+        "bowStern": {
+          "bow": [
+            25
+          ],
+          "stern": [
+            25
+          ]
+        },
+        "deck": {
+          "values": [
+            51
+          ]
+        },
+        "side": {
+          "values": [
+            100
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            100
+          ],
+          "inclinationDeg": {
+            "min": 10,
+            "max": 18,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 6.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            100
+          ],
+          "bow": [
+            100
+          ],
+          "stern": [
+            100
+          ]
+        }
+      }
+    },
+    "PXSB021_Musashi": {
+      "name": "PXSB021_Musashi",
+      "aliases": [
+        "PXSB021_Musashi",
+        "PXSB021",
+        "4272895248"
+      ],
+      "mainGunCaliberMm": 460,
+      "mainGunHePenMm": null,
+      "mainGunSapPenMm": null,
+      "mainGunAp": null,
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32,
+            50
+          ],
+          "stern": [
+            32,
+            50
+          ]
+        },
+        "deck": {
+          "values": [
+            57
+          ]
+        },
+        "side": {
+          "values": [
+            32
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            100
+          ],
+          "inclinationDeg": {
+            "min": 19,
+            "max": 20.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 6,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PXSB023_Jean_Bart": {
+      "name": "PXSB023_Jean_Bart",
+      "aliases": [
+        "PXSB023_Jean_Bart",
+        "PXSB023",
+        "4270798096"
+      ],
+      "mainGunCaliberMm": 380,
+      "mainGunHePenMm": null,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PXPA336_380MM_45_1935_AP",
+        "caliberMm": 380,
+        "caliberM": 0.38,
+        "massKg": 880,
+        "muzzleVelocityMps": 1000,
+        "krupp": 750,
+        "airDrag": 0.3,
+        "ricochetAtDeg": 73,
+        "alwaysRicochetAtDeg": 83,
+        "normalizationDeg": 45,
+        "hasCap": true,
+        "detonatorThresholdMm": 20,
+        "detonatorSec": 0.01,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 313.6,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 1000
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 265.7,
+            "horizontalPenetrationMm": 7.8,
+            "impactAngleDeg": 1.7,
+            "flightTimeSec": 5.3,
+            "velocityMps": 886.9
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 225.2,
+            "horizontalPenetrationMm": 15.7,
+            "impactAngleDeg": 4,
+            "flightTimeSec": 11.19,
+            "velocityMps": 786.6
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 190.8,
+            "horizontalPenetrationMm": 23.5,
+            "impactAngleDeg": 7.1,
+            "flightTimeSec": 17.67,
+            "velocityMps": 697.7
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 161.7,
+            "horizontalPenetrationMm": 31.1,
+            "impactAngleDeg": 11.1,
+            "flightTimeSec": 24.71,
+            "velocityMps": 618.8
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 137,
+            "horizontalPenetrationMm": 38,
+            "impactAngleDeg": 16.1,
+            "flightTimeSec": 32.28,
+            "velocityMps": 548.8
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 116.1,
+            "horizontalPenetrationMm": 43.7,
+            "impactAngleDeg": 22.1,
+            "flightTimeSec": 40.36,
+            "velocityMps": 486.8
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32
+          ],
+          "stern": [
+            32
+          ]
+        },
+        "deck": {
+          "values": [
+            32
+          ]
+        },
+        "side": {
+          "values": [
+            20,
+            32
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            100
+          ],
+          "inclinationDeg": {
+            "min": 6,
+            "max": 18.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 1,
+            "max": 8,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -125094,6 +128492,64 @@
         }
       }
     },
+    "PXSC022_Kronshtadt": {
+      "name": "PXSC022_Kronshtadt",
+      "aliases": [
+        "PXSC022_Kronshtadt",
+        "PXSC022",
+        "4271813904"
+      ],
+      "mainGunCaliberMm": 305,
+      "mainGunHePenMm": null,
+      "mainGunSapPenMm": 120,
+      "mainGunAp": null,
+      "armor": {
+        "bowStern": {
+          "bow": [
+            25
+          ],
+          "stern": [
+            25
+          ]
+        },
+        "deck": {
+          "values": [
+            27
+          ]
+        },
+        "side": {
+          "values": [
+            27,
+            100
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            100
+          ],
+          "inclinationDeg": {
+            "min": 4.5,
+            "max": 40.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 11,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            25
+          ],
+          "bow": [
+            25
+          ],
+          "stern": []
+        }
+      }
+    },
     "PXSC027_Fiji_Klingons": {
       "name": "PXSC027_Fiji_Klingons",
       "aliases": [
@@ -126354,6 +129810,131 @@
         }
       }
     },
+    "PXSC999_Siegfried_1510": {
+      "name": "PXSC999_Siegfried_1510",
+      "aliases": [
+        "PXSC999_Siegfried_1510",
+        "PXSC999",
+        "3247355152"
+      ],
+      "mainGunCaliberMm": 380,
+      "mainGunHePenMm": 120,
+      "mainGunSapPenMm": 120,
+      "mainGunAp": {
+        "shellName": "PXPA996_380MM_AP",
+        "caliberMm": 380,
+        "caliberM": 0.38,
+        "massKg": 900,
+        "muzzleVelocityMps": 1400,
+        "krupp": 750,
+        "airDrag": 0.45,
+        "ricochetAtDeg": 73,
+        "alwaysRicochetAtDeg": 83,
+        "normalizationDeg": 45,
+        "hasCap": true,
+        "detonatorThresholdMm": 20,
+        "detonatorSec": 0.015,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 506.7,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 1400
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 395.3,
+            "horizontalPenetrationMm": 6.4,
+            "impactAngleDeg": 0.9,
+            "flightTimeSec": 3.89,
+            "velocityMps": 1169.4
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 308.3,
+            "horizontalPenetrationMm": 13,
+            "impactAngleDeg": 2.4,
+            "flightTimeSec": 8.41,
+            "velocityMps": 976.7
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 240.5,
+            "horizontalPenetrationMm": 19.5,
+            "impactAngleDeg": 4.7,
+            "flightTimeSec": 13.54,
+            "velocityMps": 815.8
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 187.6,
+            "horizontalPenetrationMm": 25.7,
+            "impactAngleDeg": 7.9,
+            "flightTimeSec": 19.22,
+            "velocityMps": 681.5
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 146.3,
+            "horizontalPenetrationMm": 31.3,
+            "impactAngleDeg": 12.3,
+            "flightTimeSec": 25.39,
+            "velocityMps": 569.2
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 114.2,
+            "horizontalPenetrationMm": 35.8,
+            "impactAngleDeg": 18.3,
+            "flightTimeSec": 31.99,
+            "velocityMps": 475.4
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            27
+          ],
+          "stern": [
+            27
+          ]
+        },
+        "deck": {
+          "values": [
+            30
+          ]
+        },
+        "side": {
+          "values": [
+            90
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            100
+          ],
+          "inclinationDeg": {
+            "min": 2,
+            "max": 32,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 1,
+            "max": 9,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
     "PXSD001_VanHellsink": {
       "name": "PXSD001_VanHellsink",
       "aliases": [
@@ -127265,12 +130846,12 @@
           ],
           "inclinationDeg": {
             "min": 4.5,
-            "max": 38.5,
+            "max": 33,
             "estimated": false
           },
           "headingAngleDeg": {
             "min": 0.5,
-            "max": 3.5,
+            "max": 5,
             "estimated": false
           }
         },
@@ -128570,6 +132151,59 @@
         }
       }
     },
+    "PXSD026_Monaghan": {
+      "name": "PXSD026_Monaghan",
+      "aliases": [
+        "PXSD026_Monaghan",
+        "PXSD026",
+        "4267586832"
+      ],
+      "mainGunCaliberMm": 127,
+      "mainGunHePenMm": null,
+      "mainGunSapPenMm": null,
+      "mainGunAp": null,
+      "armor": {
+        "bowStern": {
+          "bow": [
+            20
+          ],
+          "stern": [
+            20
+          ]
+        },
+        "deck": {
+          "values": [
+            20
+          ]
+        },
+        "side": {
+          "values": [
+            20
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            20
+          ],
+          "inclinationDeg": {
+            "min": 0.5,
+            "max": 25.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 3,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
     "PXSD027_Akatsuki_Romulans": {
       "name": "PXSD027_Akatsuki_Romulans",
       "aliases": [
@@ -128865,6 +132499,59 @@
             "min": 0,
             "max": 0,
             "estimated": true
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PXSD037_Scnellboot_S38": {
+      "name": "PXSD037_Scnellboot_S38",
+      "aliases": [
+        "PXSD037_Scnellboot_S38",
+        "PXSD037",
+        "4256052496"
+      ],
+      "mainGunCaliberMm": null,
+      "mainGunHePenMm": null,
+      "mainGunSapPenMm": null,
+      "mainGunAp": null,
+      "armor": {
+        "bowStern": {
+          "bow": [
+            20
+          ],
+          "stern": [
+            20
+          ]
+        },
+        "deck": {
+          "values": [
+            20
+          ]
+        },
+        "side": {
+          "values": [
+            20
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            20
+          ],
+          "inclinationDeg": {
+            "min": 0,
+            "max": 42.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 3.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -129990,6 +133677,59 @@
         "mainBelt": {
           "values": [
             26
+          ],
+          "inclinationDeg": {
+            "min": 0,
+            "max": 0,
+            "estimated": true
+          },
+          "headingAngleDeg": {
+            "min": 0,
+            "max": 0,
+            "estimated": true
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PXSX004_Liberty_modern": {
+      "name": "PXSX004_Liberty_modern",
+      "aliases": [
+        "PXSX004_Liberty_modern",
+        "PXSX004",
+        "4290000144"
+      ],
+      "mainGunCaliberMm": null,
+      "mainGunHePenMm": null,
+      "mainGunSapPenMm": null,
+      "mainGunAp": null,
+      "armor": {
+        "bowStern": {
+          "bow": [
+            20
+          ],
+          "stern": [
+            20
+          ]
+        },
+        "deck": {
+          "values": [
+            20
+          ]
+        },
+        "side": {
+          "values": [
+            20
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            20
           ],
           "inclinationDeg": {
             "min": 0,
@@ -132127,6 +135867,144 @@
           "stern": [
             229,
             356
+          ]
+        }
+      }
+    },
+    "PZSB710_Jiuhua": {
+      "name": "PZSB710_Jiuhua",
+      "aliases": [
+        "PZSB710_Jiuhua",
+        "PZSB710",
+        "3550426320"
+      ],
+      "mainGunCaliberMm": 406,
+      "mainGunHePenMm": 102,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PZPA123_406MM_AP_1955_JIUHUA",
+        "caliberMm": 406,
+        "caliberM": 0.406,
+        "massKg": 1030,
+        "muzzleVelocityMps": 810,
+        "krupp": 2527,
+        "airDrag": 0.2994,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 6,
+        "hasCap": true,
+        "detonatorThresholdMm": 68,
+        "detonatorSec": 0.033,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 820.4,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 810
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 695.5,
+            "horizontalPenetrationMm": 31,
+            "impactAngleDeg": 2.6,
+            "flightTimeSec": 6.54,
+            "velocityMps": 718.6
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 589.5,
+            "horizontalPenetrationMm": 62.3,
+            "impactAngleDeg": 6.1,
+            "flightTimeSec": 13.82,
+            "velocityMps": 637.5
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 499.7,
+            "horizontalPenetrationMm": 92.9,
+            "impactAngleDeg": 10.7,
+            "flightTimeSec": 21.81,
+            "velocityMps": 565.5
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 423.6,
+            "horizontalPenetrationMm": 121,
+            "impactAngleDeg": 16.6,
+            "flightTimeSec": 30.49,
+            "velocityMps": 501.7
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 359.1,
+            "horizontalPenetrationMm": 144.3,
+            "impactAngleDeg": 23.7,
+            "flightTimeSec": 39.84,
+            "velocityMps": 445.1
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 304.4,
+            "horizontalPenetrationMm": 160.1,
+            "impactAngleDeg": 31.7,
+            "flightTimeSec": 49.8,
+            "velocityMps": 394.8
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            32,
+            50
+          ],
+          "stern": [
+            32,
+            50
+          ]
+        },
+        "deck": {
+          "values": [
+            50,
+            80
+          ]
+        },
+        "side": {
+          "values": [
+            145,
+            235
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            300
+          ],
+          "inclinationDeg": {
+            "min": 0.5,
+            "max": 28,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 1,
+            "max": 9.5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": true,
+          "values": [
+            60,
+            90,
+            150
+          ],
+          "bow": [
+            60,
+            150
+          ],
+          "stern": [
+            90
           ]
         }
       }
@@ -134813,12 +138691,10 @@
       "armor": {
         "bowStern": {
           "bow": [
-            16,
-            25
+            16
           ],
           "stern": [
-            16,
-            25
+            16
           ]
         },
         "deck": {
@@ -134836,14 +138712,14 @@
             95
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 1.5,
+            "max": 8.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 6,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {
@@ -134983,6 +138859,131 @@
         }
       }
     },
+    "PZSC910_Black_Incheon": {
+      "name": "PZSC910_Black_Incheon",
+      "aliases": [
+        "PZSC910_Black_Incheon",
+        "PZSC910",
+        "3340678352"
+      ],
+      "mainGunCaliberMm": 203,
+      "mainGunHePenMm": 34,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PZPA084_203MM_AP_INCHEON",
+        "caliberMm": 203,
+        "caliberM": 0.203,
+        "massKg": 152,
+        "muzzleVelocityMps": 762,
+        "krupp": 2919,
+        "airDrag": 0.356,
+        "ricochetAtDeg": 60,
+        "alwaysRicochetAtDeg": 67.5,
+        "normalizationDeg": 7,
+        "hasCap": true,
+        "detonatorThresholdMm": 34,
+        "detonatorSec": 0.022,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 488.4,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 762
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 401.3,
+            "horizontalPenetrationMm": 20.9,
+            "impactAngleDeg": 3,
+            "flightTimeSec": 7.03,
+            "velocityMps": 660.9
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 329.7,
+            "horizontalPenetrationMm": 41.9,
+            "impactAngleDeg": 7.3,
+            "flightTimeSec": 14.98,
+            "velocityMps": 573.1
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 270.9,
+            "horizontalPenetrationMm": 62,
+            "impactAngleDeg": 13.2,
+            "flightTimeSec": 23.83,
+            "velocityMps": 497.1
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 222.5,
+            "horizontalPenetrationMm": 79.3,
+            "impactAngleDeg": 20.9,
+            "flightTimeSec": 33.53,
+            "velocityMps": 431.1
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 182.8,
+            "horizontalPenetrationMm": 91.4,
+            "impactAngleDeg": 30,
+            "flightTimeSec": 44.02,
+            "velocityMps": 373.9
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 150.2,
+            "horizontalPenetrationMm": 96.3,
+            "impactAngleDeg": 39.9,
+            "flightTimeSec": 55.24,
+            "velocityMps": 324.3
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            25
+          ],
+          "stern": [
+            25
+          ]
+        },
+        "deck": {
+          "values": [
+            30
+          ]
+        },
+        "side": {
+          "values": [
+            30
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            152
+          ],
+          "inclinationDeg": {
+            "min": 0,
+            "max": 11.5,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 0.5,
+            "max": 5,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
     "PZSC918_Azur_Harbin": {
       "name": "PZSC918_Azur_Harbin",
       "aliases": [
@@ -135097,6 +139098,132 @@
           "headingAngleDeg": {
             "min": 0.5,
             "max": 6,
+            "estimated": false
+          }
+        },
+        "extendedBowSternBelt": {
+          "present": false,
+          "values": [],
+          "bow": [],
+          "stern": []
+        }
+      }
+    },
+    "PZSC919_Chao_Heng": {
+      "name": "PZSC919_Chao_Heng",
+      "aliases": [
+        "PZSC919_Chao_Heng",
+        "PZSC919",
+        "3331241168"
+      ],
+      "mainGunCaliberMm": 155,
+      "mainGunHePenMm": 31,
+      "mainGunSapPenMm": null,
+      "mainGunAp": {
+        "shellName": "PZPA113_155MM_AP_CHAO_HENG",
+        "caliberMm": 155,
+        "caliberM": 0.155,
+        "massKg": 55.87,
+        "muzzleVelocityMps": 925,
+        "krupp": 2429,
+        "airDrag": 0.335,
+        "ricochetAtDeg": 45,
+        "alwaysRicochetAtDeg": 60,
+        "normalizationDeg": 7,
+        "hasCap": true,
+        "detonatorThresholdMm": 26,
+        "detonatorSec": 0.01,
+        "table": [
+          {
+            "rangeKm": 0,
+            "verticalPenetrationMm": 355.3,
+            "horizontalPenetrationMm": 0,
+            "impactAngleDeg": 0,
+            "flightTimeSec": 0,
+            "velocityMps": 925
+          },
+          {
+            "rangeKm": 5,
+            "verticalPenetrationMm": 295.3,
+            "horizontalPenetrationMm": 10.3,
+            "impactAngleDeg": 2,
+            "flightTimeSec": 5.77,
+            "velocityMps": 809
+          },
+          {
+            "rangeKm": 10,
+            "verticalPenetrationMm": 245.5,
+            "horizontalPenetrationMm": 20.8,
+            "impactAngleDeg": 4.9,
+            "flightTimeSec": 12.25,
+            "velocityMps": 707.5
+          },
+          {
+            "rangeKm": 15,
+            "verticalPenetrationMm": 204,
+            "horizontalPenetrationMm": 31,
+            "impactAngleDeg": 8.8,
+            "flightTimeSec": 19.43,
+            "velocityMps": 618.8
+          },
+          {
+            "rangeKm": 20,
+            "verticalPenetrationMm": 169.6,
+            "horizontalPenetrationMm": 40.7,
+            "impactAngleDeg": 13.9,
+            "flightTimeSec": 27.28,
+            "velocityMps": 541.2
+          },
+          {
+            "rangeKm": 25,
+            "verticalPenetrationMm": 140.9,
+            "horizontalPenetrationMm": 49,
+            "impactAngleDeg": 20.3,
+            "flightTimeSec": 35.76,
+            "velocityMps": 473.3
+          },
+          {
+            "rangeKm": 30,
+            "verticalPenetrationMm": 117.2,
+            "horizontalPenetrationMm": 54.9,
+            "impactAngleDeg": 28,
+            "flightTimeSec": 44.81,
+            "velocityMps": 414
+          }
+        ]
+      },
+      "armor": {
+        "bowStern": {
+          "bow": [
+            25
+          ],
+          "stern": [
+            25
+          ]
+        },
+        "deck": {
+          "values": [
+            27
+          ]
+        },
+        "side": {
+          "values": [
+            27,
+            30
+          ]
+        },
+        "mainBelt": {
+          "values": [
+            140
+          ],
+          "inclinationDeg": {
+            "min": 14.5,
+            "max": 20,
+            "estimated": false
+          },
+          "headingAngleDeg": {
+            "min": 2,
+            "max": 7,
             "estimated": false
           }
         },
@@ -137527,14 +141654,14 @@
             19
           ],
           "inclinationDeg": {
-            "min": 0,
-            "max": 0,
-            "estimated": true
+            "min": 3,
+            "max": 42.5,
+            "estimated": false
           },
           "headingAngleDeg": {
             "min": 0,
-            "max": 0,
-            "estimated": true
+            "max": 4.5,
+            "estimated": false
           }
         },
         "extendedBowSternBelt": {

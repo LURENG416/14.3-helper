@@ -1,21 +1,22 @@
-<mod name="APOvermatchAssistant" version="0.6.0_bugfixed_1" priority="0">
+<mod name="APOvermatchAssistant" version="0.6.0_bugfixed_2" priority="0">
   <requires installer="&gt;=1.0.0"/>
 
   <!-- rootElementId must match the (def element ...) name inside
        gui/unbound2/PnFMods/APOvermatchAssistant.unbound, which is
        OA_APOvermatchAssistant. ModForge validates this at boot and skips
        the mount when it does not resolve.
-       hitTest must stay false here: this flag applies to the mount wrapper,
-       which spans the whole battle HUD. Leaving it true makes the wrapper
-       swallow every mouse event on the screen. Other mods then stop
-       responding while Ctrl is held, and the M-key map cannot be clicked.
-       The panel, CFG button and drag area each declare hitTest = true on
-       their own elements, so they keep working with the wrapper opened.
+       hitTest must stay true here, matching TTaroMinimap and the other
+       working mods. This flag lets the mount wrapper participate in hit
+       testing at all; setting it to false disables the whole subtree, so
+       the drag area and CFG button stop responding entirely.
+       Click-through to the battle HUD is handled inside the .unbound, not
+       by this flag: the root element declares no hitTest and the drag
+       surface is confined to the panel box rather than the full screen.
        NOTE: XML comments must not contain a double hyphen, so this block
        avoids dashes entirely. -->
   <ubMountInBattle unbound="2"
                    rootElementId="OA_APOvermatchAssistant"
                    name="unbound2APOvermatchAssistant"
-                   hitTest="false"
+                   hitTest="true"
                    after="MainHud"/>
 </mod>

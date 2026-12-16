@@ -76,7 +76,7 @@ If neither exists, install any Aslain mod once, or obtain ModForge separately.
 
 ### Option 1: Aslain Custom_mods (recommended)
 
-1. Download `14.3-helper_v0.6.0_bugfixed_1_Aslain-patch15.11.zip` from Releases.
+1. Download `14.3-helper_v0.6.0_bugfixed_2_Aslain-patch15.11.zip` from Releases.
 2. Put the zip verbatim into:
 
 ```text
@@ -151,13 +151,23 @@ If you previously installed `0.5.x`, delete the old `PnFMods\ModsInstaller_4_3_1
 
 ## Changelog
 
+### 0.6.0_bugfixed_2
+
+Fully fixes the screen-wide mouse interception while restoring panel interaction. `bugfixed_1` only solved half the problem and introduced a new one; use this build instead.
+
+- **Symptom**: holding `Ctrl` stopped other mods' hover panels from responding, and clicking the map opened with `M` did not set an auto-navigation waypoint.
+- **Real cause**: the panel root container spanned the entire screen and carried a `backgroundColor`. **A node with background drawing takes part in hit testing even at alpha 0**, so this invisible full-screen surface swallowed every click.
+- **Fix**: the root container keeps only width and height; the `backgroundColor` and `hitTest` declarations are gone, matching `TTaroTeamPanel` which also spans the screen and works correctly. Hit testing is left to the inner panel, the `CFG` button and the drag area.
+- **Also**: turned off a debug indicator that had been left enabled.
+
+> `hitTest` cannot solve this: setting it `false` on the parent disables the whole subtree (the panel cannot be dragged and `CFG` stops responding), while `true` keeps the full-screen interception. The background drawing itself has to go.
+
 ### 0.6.0_bugfixed_1
 
-Fixes a bug that affected mouse input across the whole screen:
+First attempt at fixing the screen-wide mouse interception, but it made the panel undraggable and the `CFG` button unresponsive. Superseded by `bugfixed_2`.
 
-- **Symptom**: holding `Ctrl` stopped other mods' hover panels from responding, and clicking the map opened with `M` no longer set an auto-navigation waypoint.
-- **Cause**: the panel root container spanned the entire screen and took part in hit testing. A transparent background does not make it click-through, so it intercepted every click.
-- **Fix**: the root container and the ModForge mount wrapper no longer participate in hit testing (`hitTest = false`); the panel, the `CFG` button and the drag area each keep `hitTest = true`, so interaction is unchanged.
+- The decision at the time was to set `hitTest = false` on both the root container and the mount wrapper, which in practice disabled the entire subtree.
+- If you are on this build, upgrade to `bugfixed_2`.
 
 ### 0.6.0
 
@@ -192,7 +202,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\build.ps1 -PatchVersion 15.11
 Example output:
 
 ```text
-dist\14.3-helper_v0.6.0_bugfixed_1_Aslain-patch15.11.zip
+dist\14.3-helper_v0.6.0_bugfixed_2_Aslain-patch15.11.zip
 ```
 
 To build and copy the exact package into Aslain `Custom_mods` in one step:

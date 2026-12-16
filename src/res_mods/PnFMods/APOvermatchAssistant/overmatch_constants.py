@@ -2,7 +2,7 @@
 
 API_VERSION = 'API_v1.0'
 MOD_NAME = '14.3-helper'
-MOD_VERSION = '0.6.0_bugfixed_1'
+MOD_VERSION = '0.6.0_bugfixed_2'
 TARGET_GAME_VERSION = '15.11'
 
 COMPONENT_KEY = 'modOvermatchAssistant'

@@ -3945,15 +3945,13 @@
 	(style
 		(bind width "stageWidth")
 		(bind height "stageHeight")
-		(backgroundColor = 0x00FFFFFF)
-		# 根容器铺满整个 stage 只为给子元素提供绝对定位基准，本身不应参与命中测试。
-		# 透明背景（alpha=0）在 unbound2 里仍会拦下点击：按住 Ctrl 时 mouse.active
-		# 为真，这一层会吞掉整个屏幕的鼠标事件，表现为其它 mod 的悬浮界面无响应、
-		# M 键地图无法点选导航。
-		# hitTest 是逐元素生效的（TTaroMinimap 注释确认父层关闭后子元素仍保有自己的
-		# 命中测试），因此这里置 false 只让空壳放行；面板、CFG 按钮与拖动区各自声明
-		# 了 hitTest = true，交互不受影响。
-		(hitTest = false)
+		# 根容器铺满整个 stage，只为给子元素提供绝对定位基准。
+		# 三个要点缺一不可（对照同样铺满全屏且工作正常的 TTaroTeamPanel）：
+		#   1. 不声明 hitTest：父层置 false 会屏蔽整棵子树，拖动区与 CFG 会失去响应；
+		#      置 true 则整层拦截，其它 mod 与地图点选全被吞掉。
+		#   2. 不声明 backgroundColor：带背景绘制的节点即使 alpha=0 也参与命中，
+		#      这正是全屏吞点击的来源。
+		#   3. 命中测试交给内部真正可见的元素，各自声明 hitTest。
 	)
 
 	(controller $Repeat renderer='OA_TargetTracker'

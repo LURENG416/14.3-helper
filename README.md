@@ -79,7 +79,7 @@ World of Warships\bin\<版本号>\res_mods\gui\unbound\mods\
 
 ### 方式一：Aslain Custom_mods（推荐）
 
-1. 从 Releases 下载 `14.3-helper_v0.6.0_bugfixed_1_Aslain-patch15.11.zip`。
+1. 从 Releases 下载 `14.3-helper_v0.6.0_bugfixed_2_Aslain-patch15.11.zip`。
 2. 把 zip **原样**放进：
 
 ```text
@@ -154,13 +154,23 @@ bin\<版本号>\res_mods\PnFMods\APOvermatchAssistant\
 
 ## 更新记录
 
+### 0.6.0_bugfixed_2
+
+彻底修复整屏鼠标拦截，同时恢复面板交互。`bugfixed_1` 只解决了一半，会带来新问题，请直接用本版。
+
+- **现象**：按住 `Ctrl` 时其它 mod 的悬浮界面不响应、按 `M` 打开的地图无法点选导航。
+- **真正原因**：面板根容器铺满整个屏幕，并且带 `backgroundColor`。**带背景绘制的节点即使 alpha=0 也参与命中测试**，这层隐形的全屏画面把点击全截走了。
+- **修复**：根容器只保留宽高，移除 `backgroundColor` 与 `hitTest` 声明，与同样铺满全屏且工作正常的 `TTaroTeamPanel` 保持一致。命中测试交给内部面板、`CFG` 按钮与拖动区各自声明。
+- **附**：关闭了误开的诊断指示器。
+
+> `hitTest` 不能用来解决这个问题：父层设为 `false` 会屏蔽整棵子树（面板拖不动、`CFG` 点不开），设为 `true` 则整层拦截（吞掉全屏点击）。必须移除背景绘制本身。
+
 ### 0.6.0_bugfixed_1
 
-修复一个影响整屏鼠标交互的问题：
+首次尝试修复整屏鼠标拦截，但引入了面板无法拖动、`CFG` 无响应的问题。已被 `bugfixed_2` 取代。
 
-- **现象**：按住 `Ctrl` 时其它 mod 的悬浮界面不再响应、点不动；按 `M` 打开地图后无法点击设定自动导航。
-- **原因**：面板根容器铺满整个屏幕且参与鼠标命中测试。透明背景不等于不拦截，这一层把全屏的点击事件都截走了。
-- **修复**：根容器与 ModForge 挂载外层都改为不参与命中测试（`hitTest = false`）；面板、`CFG` 按钮、拖动区各自保留 `hitTest = true`，交互照旧。
+- 当时的判断是把根容器与挂载外层都改为 `hitTest = false`，实际导致子树被整体屏蔽。
+- 若你正在用这一版，请升级到 `bugfixed_2`。
 
 ### 0.6.0
 
@@ -201,7 +211,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\build.ps1 -PatchVersion 15.11
 输出示例：
 
 ```text
-dist\14.3-helper_v0.6.0_bugfixed_1_Aslain-patch15.11.zip
+dist\14.3-helper_v0.6.0_bugfixed_2_Aslain-patch15.11.zip
 ```
 
 构建并直接复制到 Aslain `Custom_mods`：

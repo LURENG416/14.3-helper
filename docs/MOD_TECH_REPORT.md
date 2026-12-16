@@ -17,6 +17,8 @@
 
 其中第 2、3 条暴露出 5 个此前未知的 unbound2 行为约束，均已固化为工程规则（见 §5）。
 
+**过程中有一次正式发版被推翻**：`0.6.0_bugfixed_1` 声称修复了全屏鼠标拦截，实际引入了面板无法拖动的新故障，随后由 `0.6.0_bugfixed_2` 取代。根因是根容器的 `backgroundColor`（带背景绘制的节点即使 alpha=0 也参与命中），而 `hitTest` 在其中完全是个伪变量。完整复盘见 §3——**这是本次最有价值的经验**。
+
 > **重要提示**：上述第 2、3 条的核心结论，**在项目 issue #1 中已被完整报告并给出可用修复方案**。本次开发因未先查阅 issue，重复了这部分排查。详见 §6.3。
 
 ---
@@ -151,22 +153,77 @@ matches no (def element ...) under gui/unbound2/
 
 ---
 
-## 3. unbound2 的 hitTest 语义
+## 3. 全屏拦截：hitTest 是伪变量，backgroundColor 才是根因
 
-本次最耗时的坑，值得单独成节。
+本次耗时最长的坑。它前后经历两次错误修复、一个正式发版（`bugfixed_1`）被推翻，才找到真正原因。值得完整记录。
 
-**结论：父元素 `hitTest = false` 会让整棵子树失去鼠标输入。**
+### 3.1 两层相互矛盾的故障
+
+症状有两个，且会互相排斥：
+
+| 症状 | 触发条件 |
+| --- | --- |
+| A. 其它 mod 悬浮界面不响应、`M` 键地图无法点选 | 根容器拦截全屏点击 |
+| B. 面板拖不动、`CFG` 按钮点不开 | 根容器关闭命中导致子树被屏蔽 |
+
+修 A 必坏 B，修 B 必坏 A。
+
+### 3.2 `hitTest` 的真实语义
+
+**父元素 `hitTest = false` 会屏蔽整棵子树**，子元素自己声明的 `hitTest = true` 也救不回来。
+
+这意味着 `hitTest` 在两个方向上都是死路：
 
 | 尝试 | 结果 |
 | --- | --- |
-| blueprint `hitTest="false"` | 不挡画面，但拖动与 CFG 按钮全失效 |
-| 根元素 `(bind hitTest "!isPositionLocked")` | 一开锁定，整个设置面板点不动 |
-| 根元素 `(hitTest = false)` | 同上，子树全废 |
-| **根元素 `(hitTest = true)` + `backgroundColor = 0x00FFFFFF`** | **正常**：透明不遮挡，子树可交互 |
+| blueprint `hitTest="false"` | 症状 B（拖动与 CFG 全失效） |
+| 根元素 `(bind hitTest "!isPositionLocked")` | 一开锁定，设置面板点不动 |
+| 根元素 `(hitTest = false)` | 症状 B，子树全废 |
+| 根元素 `(hitTest = true)` | 症状 A 复发（吞掉全屏点击） |
 
-参考对象 `TTaroMinimap` 的写法是**根元素不设 hitTest**，在内部 block 上用 `(bind hitTest "!isDragDropDisabled")`。那是它双层结构下的做法，不适用于本 mod 的单层结构。
+### 3.3 真正的根因
 
-**反思**：我在「要不要拦截鼠标」这个维度上反复调整，却没有先确认 `hitTest` 是否继承。这是本该第一时间查清的基础语义，却花了四轮试错。
+根容器带 `backgroundColor = 0x00FFFFFF`。
+
+**带背景绘制的节点即使 alpha = 0 也参与命中测试。** 铺满屏幕的“全透明”背景构成一块面积等于屏幕的可命中区域，把所有点击都截走。
+
+`0x00FFFFFF` 在观感上完全不可见，因此这个原因极难靠观察发现——它看起来只是“设了个透明色”，实际是“铺了一层全屏拦截面”。
+
+### 3.4 正确解法
+
+根容器**只保留宽高**，移除 `backgroundColor` 与 `hitTest` 声明：
+
+```
+(style
+    (bind width "stageWidth")
+    (bind height "stageHeight")
+)
+```
+
+命中测试交给内部真正可见的元素各自声明。视觉背景由内部面板自己的 `contrast_panel` 负责，外观不受影响。
+
+### 3.5 判定依据：与被验证的同类实现对照
+
+逐个对比已安装 mod 的根元素后，发现 **`TTaroTeamPanel` 是唯一同样铺满全屏且工作正常的**：
+
+| 元素 | 铺满全屏 | backgroundColor | hitTest |
+| --- | --- | --- | --- |
+| TTaroTeamPanel | ✓ | **无** | **无** |
+| TTaroMinimap | ✗ | 无 | 无 |
+| BuildViewer | ✗ | 无 | 无 |
+| 本 mod（修复前） | ✓ | **`0x00FFFFFF`** | 反复调 |
+
+规律很清晰：**没有任何一个正常工作的 mod 在根元素上声明 `backgroundColor`**。我们多出来的这一行就是故障源。
+
+### 3.6 为什么走了这么多弯路
+
+**错误一：把注释当结论。** `TTaroMinimap` 有一段注释写「父层关闭后 map content 仍保有自己的 hit-testing」。我据此认为可以安全关闭根元素，但那段注释说的是**它的内部 block 在根元素不设 hitTest 的前提下**保持独立，而不是“父层 false 不会影响子树”。我漏看了它根元素根本没有 hitTest 声明这个前提。
+
+**错误二：在错误的维度上反复调整。** 我一直在“要不要拦截鼠标”这个开关上找平衡，从未怀疑“这层为什么可被命中”。四个组合都试遍了，也没想到去看 `backgroundColor`。
+
+**错误三：把“没验证到”当成“没问题”。** `bugfixed_1` 发布时我明确写过“这一点没在 15.11 实测过”，仍标了 bugfixed 并发布。事实是它引入了更严重的交互失效。**已知未验证的风险不应带进 release。**
+
+**教训**：排查渲染/交互类问题时，**先做正交对比**（找出同类的、工作正常的实现，逐字段 diff 根元素），比在单一变量上试错快得多。本次只要一开始就做这张 3.5 的对照表，根因几分钟内就能浮出来。
 
 ---
 
@@ -256,8 +313,23 @@ assert depth == 0
 | 数据体积问题 | 同上 | — |
 | 元素定义内容问题 | stub 逐步加回到单元素仍崩溃 | 3 轮 |
 | `createParamsForAllShipsInBattle` 调用 | TTaroMinimap 等 mod 同样调用且正常 | 1 轮 |
+| **全屏拦截靠 `hitTest` 开关解决** | 四个组合全试遍，A/B 症状必然互斥 | 2 个发版 + 4 轮 |
+| 根元素 `hitTest=false` 可让子元素独立生效 | `bugfixed_1` 实测面板拖不动 | 1 个废弃版本 |
 
 **最严重的一次失误**：枚举元素定义时正则写成 `OA_[A-Za-z_0-9]+`，**漏掉了 `APOA_` 前缀**，导致 `APOA_DraggableElement`（6900 字符，全文件最复杂元素）在好几轮里一直混在「干净」基线中而我未察觉。这使前期二分结论的可信度打了折扣。
+
+**第二严重的失误**：在 `hitTest` 这个伪变量上反复试错，始终没有问「这层为什么可被命中」。真因是 `backgroundColor`——只需做一次同类实现的根元素字段对照（§3.5）就能发现。当时 `TTaroTeamPanel` 就在机器上、同样铺满全屏、工作正常，我却没有第一时间 diff 它。
+
+### 6.2.1 一个可复用的排查手法：正交对照
+
+渲染/交互类问题优先用**同类实现的字段对照**，而不是在同一变量上试错：
+
+1. 列出所有工作正常的同类实现（本例：已安装的 unbound2 mod）
+2. 找出其中与本例条件最接近的（本例：同样铺满全屏的 `TTaroTeamPanel`）
+3. 逐字段 diff 根元素声明
+4. 多出来的那个字段就是嫌疑
+
+本例中，四个 mod 的根元素**没有一个声明 `backgroundColor`**，而我们多了一行。这一步在问题出现当天就能定位，实际却绕了整晚。
 
 ### 6.3 最大的失误：没有先查 issue
 
@@ -342,6 +414,8 @@ issue #1 的评论（LURENG416，2026-12-15）也印证了这一点：
 | `OA_SettingsMinusButton` / `PlusButton` 的 `tf` 未按 issue #1 删除 | 15.11 上 `bind text` 实测可用，故保留按钮 `-`/`+` 显示。若复现崩溃应改用 issue 的删 `tf` 方案（见 §6.4） |
 | 仍打包 `gui/unbound2/mods/draggable.unbound` | issue #1 的验证包未包含此文件；未验证移除影响，当前拖动正常（见 §6.4） |
 | issue #1 至今 open | 本分支的修复与其结论一致，可考虑在其下回复说明 15.11 已适配 |
+| `0.6.0_bugfixed_1` 的 Release 保留未删 | 已在 Release 页顶部加醒目警告并指向 `bugfixed_2`，README 与 Release 说明也如实记录其缺陷。保留历史便于追溯，不建议删除 |
+| 穿深按 5 km 分档显示 | 曾尝试线性插值，因会引入不存在的数值（8 km 显示 383.9 mm，而该值不来自任何真实采样点）被否决。分档跳变属可接受行为，非缺陷 |
 
 ---
 
@@ -351,13 +425,24 @@ issue #1 的评论（LURENG416，2026-12-15）也印证了这一点：
 | --- | --- |
 | `overmatch_constants.py` | `TARGET_GAME_VERSION` → `15.11`；`MOD_VERSION` → `0.6.0` |
 | `data/armor_overmatch.json` / `.py` | 重生成，`gameBuild=13699747`，`realm=CN` |
-| `gui/unbound2/PnFMods/APOvermatchAssistant.unbound` | 内联库重生成；根元素 `hitTest=true` + 透明背景；`(text="-")` → `(bind text)`；`vblock` → `block`；设置标签中文化；对齐与定位调整 |
+| `gui/unbound2/PnFMods/APOvermatchAssistant.unbound` | 内联库重生成；**根元素仅保留宽高**（移除 `backgroundColor` 与 `hitTest`，见 §3）；`(text="-")` → `(bind text)`；`vblock` → `block`；设置标签中文化；对齐与定位调整 |
 | `ForgeBlueprints/APOvermatchAssistant.xml` | **新增** |
 | `PnFMods/ModsInstaller_4_3_1/mods/APOvermatchAssistant.xml` | **删除** |
 | `tools/emit-python-armor-db.mjs` | **新增**（补 `.py` 不重新派生的缺口） |
 | `tools/compare-armor-db.mjs` | **新增**（升级差异审计） |
-| `tools/test.ps1` | 版本断言 → 15.11 / 0.6.0；校验点从 ModsInstaller 改为 blueprint |
-| `README.md` / `README.en.md` | 重写：fork 声明、15.11 国服标注、ModForge 安装与排查流程 |
+| `tools/test.ps1` | 版本断言 → 15.11 / 0.6.0_bugfixed_2；校验点从 ModsInstaller 改为 blueprint |
+| `README.md` / `README.en.md` | 重写：fork 声明、15.11 国服标注、ModForge 安装与排查流程、更新记录 |
+| `docs/RELEASE_0.6.0_*.md` | 发布说明归档（`bugfixed_1` 含问题警告） |
+| `ATTRIBUTION.md` | **新增**（上游来源、版权保留、第三方组件） |
+| `.gitattributes` | **新增**：强制 `.unbound`/`.xml`/`.py` 等为 LF，避免 `core.autocrlf=true` 把 unbound 转成 CRLF 导致启动崩溃 |
 | `.gitignore` | 加入 `Reports/` |
 
-**提交**：`dce2f48`（15.11 数据）、`05c9c96`（realm 修正）、`dc4c383`（ModForge 迁移）、`0.6.0` 发版提交
+**版本历程**：
+
+| 版本 | 内容 | 状态 |
+| --- | --- | --- |
+| `0.6.0` | 15.11 数据、ModForge 迁移、启动崩溃与设置面板修复 | 已被取代 |
+| `0.6.0_bugfixed_1` | 首次尝试修全屏拦截，误用 `hitTest=false`，导致面板拖不动 | **存在问题，Release 页已标注警告** |
+| `0.6.0_bugfixed_2` | 移除根容器 `backgroundColor`，彻底修复 | 当前 Latest |
+
+**主要提交**：`dce2f48`（15.11 数据）、`05c9c96`（realm 修正）、`dc4c383`（ModForge 迁移）、`15c3774`（0.6.0 发版）、`f50e7ac`（bugfixed_1）、`2432bde`（bugfixed_2）、`dbc138a`（bugfixed_1 警告标注）

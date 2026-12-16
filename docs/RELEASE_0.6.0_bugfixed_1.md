@@ -1,3 +1,15 @@
+> ## ⚠️ 本版存在问题，请改用 [v0.6.0_bugfixed_2](https://github.com/LURENG416/14.3-helper/releases/tag/v0.6.0_bugfixed_2)
+>
+> 本版把命中测试设为 `hitTest = false`，实际会**屏蔽整棵子树**，导致：
+>
+> - 面板**无法拖动**
+> - `CFG` 按钮**点不开**
+>
+> 它只修复了「其它 mod 不响应 / 地图无法点选」的一半问题，代价是面板交互失效。
+> 真正原因在根容器的 `backgroundColor`（带背景绘制的节点即使 alpha 为 0 也参与命中），
+> 已由 `bugfixed_2` 彻底修复。**除非你在排查问题，否则请勿使用本版。**
+
+---
 ## 这是什么
 
 本仓库是 [machinemadefibre-bot/14.3-helper](https://github.com/machinemadefibre-bot/14.3-helper) 的 **fork**，**不是原作**。原作者为 **Fibre**。
@@ -12,7 +24,7 @@
 
 - **现象**：按住 `Ctrl` 时其它 mod 的悬浮界面不再响应、点不动；按 `M` 打开地图后无法点击设定自动导航。
 - **原因**：面板根容器铺满整个屏幕且参与鼠标命中测试。透明背景并不等于不拦截，这一层把全屏的点击事件都截走了。
-- **修复**：根容器与 ModForge 挂载外层都改为不参与命中测试；面板、`CFG` 按钮、拖动区各自保留命中测试，交互照旧。
+- **修复**：根容器与 ModForge 挂载外层都改为不参与命中测试。（**这一判断有误**：父层 `hitTest = false` 会屏蔽整棵子树，导致面板无法拖动、`CFG` 无响应。详见顶部警告。）
 
 ## 包含 0.6.0 的全部改动
 
@@ -119,3 +131,4 @@ bin\13699747\res_mods\PnFMods\ModsInstaller_4_3_1\mods\APOvermatchAssistant.xml
 文件名：14.3-helper_v0.6.0_bugfixed_1_Aslain-patch15.11.zip
 大小：514.7 KB
 ```
+

@@ -4,7 +4,7 @@
 
 `14.3-helper` 是一个 World of Warships 战斗内辅助 UI mod。它会读取你当前选中的弹种、锁定目标、双方舰船数据和本地装甲数据库，显示这发炮弹对目标关键装甲区域的碾压或击穿判断。
 
-> **当前版本：`0.6.0`，适配 World of Warships 国服 15.11.0（build 13699747）**
+> **当前版本：`0.6.0_bugfixed_1`，适配 World of Warships 国服 15.11.0（build 13699747）**
 >
 > 本仓库基于 [machinemadefibre-bot/14.3-helper](https://github.com/machinemadefibre-bot/14.3-helper) 二次开发，**并非原作**。原作者为 **Fibre**。详见下方「关于本分支」。
 
@@ -79,7 +79,7 @@ World of Warships\bin\<版本号>\res_mods\gui\unbound\mods\
 
 ### 方式一：Aslain Custom_mods（推荐）
 
-1. 从 Releases 下载 `14.3-helper_v0.6.0_Aslain-patch15.11.zip`。
+1. 从 Releases 下载 `14.3-helper_v0.6.0_bugfixed_1_Aslain-patch15.11.zip`。
 2. 把 zip **原样**放进：
 
 ```text
@@ -152,6 +152,20 @@ bin\<版本号>\res_mods\PnFMods\APOvermatchAssistant\
 
 如果你之前装过 `0.5.x`，建议先删掉旧的 `PnFMods\ModsInstaller_4_3_1\mods\APOvermatchAssistant.xml` 再装新版，避免重复插入。
 
+## 更新记录
+
+### 0.6.0_bugfixed_1
+
+修复一个影响整屏鼠标交互的问题：
+
+- **现象**：按住 `Ctrl` 时其它 mod 的悬浮界面不再响应、点不动；按 `M` 打开地图后无法点击设定自动导航。
+- **原因**：面板根容器铺满整个屏幕且参与鼠标命中测试。透明背景不等于不拦截，这一层把全屏的点击事件都截走了。
+- **修复**：根容器与 ModForge 挂载外层都改为不参与命中测试（`hitTest = false`）；面板、`CFG` 按钮、拖动区各自保留 `hitTest = true`，交互照旧。
+
+### 0.6.0
+
+首个国服 15.11 适配版：装甲库重建（1257 艘）、改用 ModForge blueprint 挂载、修复启动崩溃与设置面板。
+
 ## 构建
 
 完整检查：
@@ -187,7 +201,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\build.ps1 -PatchVersion 15.11
 输出示例：
 
 ```text
-dist\14.3-helper_v0.6.0_Aslain-patch15.11.zip
+dist\14.3-helper_v0.6.0_bugfixed_1_Aslain-patch15.11.zip
 ```
 
 构建并直接复制到 Aslain `Custom_mods`：

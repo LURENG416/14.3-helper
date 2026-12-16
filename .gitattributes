@@ -1,0 +1,22 @@
+# unbound2 的 .unbound 文件必须保持 LF。
+# 客户端解析器不接受混合/CRLF 换行，一旦被 autocrlf 转成 CRLF 会直接启动崩溃
+# （0xC0000005 / EmptyWindowWithHideBelow）。
+*.unbound text eol=lf
+
+# ModForge 按 XML 解析 blueprint，保持 LF 以便与其它 manifest 一致。
+*.xml text eol=lf
+
+# Python 运行在游戏内嵌解释器里，LF 更安全。
+*.py text eol=lf
+
+# 文档与脚本统一 LF，避免整文件 diff 噪音。
+*.md text eol=lf
+*.ps1 text eol=lf
+*.mjs text eol=lf
+
+# 二进制资源不做换行转换。
+*.dds binary
+*.png binary
+*.wem binary
+*.zip binary
+*.exe binary

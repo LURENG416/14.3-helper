@@ -4,7 +4,7 @@
 
 `14.3-helper` is an in-battle UI mod for World of Warships. It reads your selected shell, locked target, ship data, and the local armor database, then shows whether that shell can overmatch or penetrate key armor areas.
 
-> **Current version: `0.6.0`, built for World of Warships CN (360) 15.11.0 / build `13699747`**
+> **Current version: `0.6.0_bugfixed_1`, built for World of Warships CN (360) 15.11.0 / build `13699747`**
 >
 > This repository is derived from [machinemadefibre-bot/14.3-helper](https://github.com/machinemadefibre-bot/14.3-helper) and **is not the original project**. The original author is **Fibre**. See "About this fork" below.
 
@@ -76,7 +76,7 @@ If neither exists, install any Aslain mod once, or obtain ModForge separately.
 
 ### Option 1: Aslain Custom_mods (recommended)
 
-1. Download `14.3-helper_v0.6.0_Aslain-patch15.11.zip` from Releases.
+1. Download `14.3-helper_v0.6.0_bugfixed_1_Aslain-patch15.11.zip` from Releases.
 2. Put the zip verbatim into:
 
 ```text
@@ -149,6 +149,20 @@ The reason: ModForge rebuilds `gui\battle_elements.xml` from the pristine file o
 
 If you previously installed `0.5.x`, delete the old `PnFMods\ModsInstaller_4_3_1\mods\APOvermatchAssistant.xml` before installing the new version.
 
+## Changelog
+
+### 0.6.0_bugfixed_1
+
+Fixes a bug that affected mouse input across the whole screen:
+
+- **Symptom**: holding `Ctrl` stopped other mods' hover panels from responding, and clicking the map opened with `M` no longer set an auto-navigation waypoint.
+- **Cause**: the panel root container spanned the entire screen and took part in hit testing. A transparent background does not make it click-through, so it intercepted every click.
+- **Fix**: the root container and the ModForge mount wrapper no longer participate in hit testing (`hitTest = false`); the panel, the `CFG` button and the drag area each keep `hitTest = true`, so interaction is unchanged.
+
+### 0.6.0
+
+First CN 15.11 release: rebuilt armor database (1257 ships), switched to a ModForge blueprint mount, fixed the launch crash and the settings panel.
+
 ## Build
 
 Run the full test entrypoint:
@@ -178,7 +192,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\build.ps1 -PatchVersion 15.11
 Example output:
 
 ```text
-dist\14.3-helper_v0.6.0_Aslain-patch15.11.zip
+dist\14.3-helper_v0.6.0_bugfixed_1_Aslain-patch15.11.zip
 ```
 
 To build and copy the exact package into Aslain `Custom_mods` in one step:
